@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+_smoke_out/
+_smoke_model/
+bge-small-financial-rag/
+chroma_db/
+results/.cache/
+notebooks/*_blank.ipynb
