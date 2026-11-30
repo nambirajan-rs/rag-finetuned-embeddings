@@ -1,0 +1,6 @@
+sentence-transformers>=3.0
+datasets
+chromadb
+fastapi
+uvicorn
+google-genai

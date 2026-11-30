@@ -1,0 +1,1229 @@
+{
+ "base_model": "BAAI/bge-small-en-v1.5",
+ "dataset": "virattt/financial-qa-10K",
+ "epochs": 1,
+ "batch_size": 16,
+ "device": "cpu",
+ "raw_rows": 7000,
+ "clean_rows": 300,
+ "unique_contexts": 268,
+ "tickers": 4,
+ "top_tickers": {
+  "TSLA": 100,
+  "NVDA": 99,
+  "AAPL": 99,
+  "LULU": 2
+ },
+ "example_rows": [
+  {
+   "question": "What new production locations and vehicle models were active in 2023?",
+   "answer": "In 2023, the active production locations included Fremont Factory, Gigafactory Shanghai, Gigafactory Berlin-Brandenburg, Gigafactory Texas, and Gigafactory Nevada. The vehicle models in production were Model S, Model X, Model 3, Model Y, Cybertruck, and Tesla Semi.",
+   "context": "The following is a summary of the status of production of each of our announced vehicle models in production and under development, as of the date of this Annual Report on Form 10-K: Production Location | Vehicle Model(s) | Production Status Fremont Factory | Model S / Model X | Active | Model 3 / Model Y | Active Gigafactory Shanghai | Model 3 / Model Y | Active Gigafactory Berlin-Brandenburg | Model Y | Active Gigafactory Texas | Model Y | Active | Cybertruck | Active Gigafactory Nevada | Tesla Semi | Pilot production Various | Next Generation Platform | In development TBD | Tesla Roadster | In development",
+   "ticker": "TSLA",
+   "filing": "2023_10K"
+  },
+  {
+   "question": "How much did NVIDIA record as an acquisition termination cost in fiscal year 2023 related to the Arm Share Purchase Agreement?",
+   "answer": "NVIDIA recorded an acquisition termination cost of $1.35 billion in fiscal year 2023 related to the Arm Share Purchase Agreement.",
+   "context": "We recorded an acquisition termination cost of $1.35 billion in fiscal year 2023 reflecting the write-off of the prepayment provided at signing.",
+   "ticker": "NVDA",
+   "filing": "2023_10K"
+  },
+  {
+   "question": "Which categories primarily saw lower net sales in Greater China in 2023?",
+   "answer": "Mac and iPhone",
+   "context": "Greater China net sales decreased 2% or $1.6 billion during 2023 compared to 2022. The weakness in the renminbi relative to the U.S. dollar accounted for more than the entire year-over-year decrease in Greater China net sales, which consisted primarily of lower net sales of Mac and iPhone.",
+   "ticker": "AAPL",
+   "filing": "2023_10K"
+  }
+ ],
+ "train_pairs": 269,
+ "test_queries": 31,
+ "corpus_size": 268,
+ "embedding_dim": 384,
+ "max_seq_len": 512,
+ "before": {
+  "accuracy@1": 0.7097,
+  "accuracy@3": 0.9032,
+  "accuracy@5": 0.9677,
+  "accuracy@10": 1.0,
+  "mrr@10": 0.818,
+  "ndcg@10": 0.8627
+ },
+ "train_seconds": 145.0,
+ "loss_curve": [
+  {
+   "step": 5,
+   "loss": 0.3912,
+   "epoch": 0.294
+  },
+  {
+   "step": 10,
+   "loss": 0.2452,
+   "epoch": 0.588
+  },
+  {
+   "step": 15,
+   "loss": 0.2742,
+   "epoch": 0.882
+  }
+ ],
+ "total_steps": 17,
+ "after": {
+  "accuracy@1": 0.9355,
+  "accuracy@3": 0.9677,
+  "accuracy@5": 1.0,
+  "accuracy@10": 1.0,
+  "mrr@10": 0.9597,
+  "ndcg@10": 0.9697
+ },
+ "rank_buckets": {
+  "before": {
+   "1": 22,
+   "2-3": 6,
+   "4-10": 3
+  },
+  "after": {
+   "1": 29,
+   "4-10": 1,
+   "2-3": 1
+  }
+ },
+ "rank_moves": {
+  "improved": 8,
+  "same": 23,
+  "worse": 0
+ },
+ "median_rank": {
+  "before": 1.0,
+  "after": 1.0
+ },
+ "margin": {
+  "before_gold_mean": 0.7936,
+  "before_neg_mean": 0.7546,
+  "after_gold_mean": 0.7766,
+  "after_neg_mean": 0.7038
+ },
+ "score_hist": {
+  "bins": [
+   0.0,
+   0.025,
+   0.05,
+   0.075,
+   0.1,
+   0.125,
+   0.15,
+   0.175,
+   0.2,
+   0.225,
+   0.25,
+   0.275,
+   0.3,
+   0.325,
+   0.35,
+   0.375,
+   0.4,
+   0.425,
+   0.45,
+   0.475,
+   0.5,
+   0.525,
+   0.55,
+   0.575,
+   0.6,
+   0.625,
+   0.65,
+   0.675,
+   0.7,
+   0.725,
+   0.75,
+   0.775,
+   0.8,
+   0.825,
+   0.85,
+   0.875,
+   0.9,
+   0.925,
+   0.95,
+   0.975,
+   1.0
+  ],
+  "before_gold": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   7,
+   6,
+   4,
+   2,
+   6,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0
+  ],
+  "before_neg": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   2,
+   4,
+   4,
+   8,
+   2,
+   3,
+   1,
+   3,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "after_gold": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   9,
+   3,
+   6,
+   1,
+   4,
+   3,
+   2,
+   0,
+   0,
+   0,
+   0
+  ],
+  "after_neg": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   0,
+   1,
+   1,
+   3,
+   4,
+   6,
+   4,
+   1,
+   3,
+   1,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "examples": [
+  {
+   "question": "What is the primary role of NVIDIA's partner network in system design?",
+   "answer": "NVIDIA's partner network is primarily involved in designing, testing, and qualifying system designs that incorporate NVIDIA's platforms.",
+   "ticker": "NVDA",
+   "rank_before": 8,
+   "rank_after": 4,
+   "base_top3": [
+    {
+     "text": "Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, AV, robotics, metaverse and 3D internet applications.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.786,
+     "gold": false
+    },
+    {
+     "text": "Our technologies are instrumental in driving gaming forward, as developers leverage our libraries and algorithms to deliver an optimized gaming experience on our GeForce platform. Our computer graphics platforms leverage not only our industry-leading GeForce and NVIDIA RTX GPUs, but also optimized software stacks. For example, GeForce Experience enhances each gamer\u2019s experience by optimizing their PC\u2019s settings, as well as enabling the recording and sharing of gameplay. Our Studio drivers enhance and accelerate a number of popular creative applications. Omniverse is real-time 3D design collaboration and virtual world simulation software that empowers artists, designers and creators to connect and collaborate in leading design applications.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.775,
+     "gold": false
+    },
+    {
+     "text": "Data Center The NVIDIA computing platform is focused on accelerating the most compute-intensive workloads, such as AI, data analytics, graphics and scientific computing, across hyperscale, cloud, enterprise, public sector, and edge data centers. The platform consists of our energy efficient GPUs, data processing units, or DPUs, interconnects and systems, our CUDA programming model, and a growing body of software libraries, software development kits, or SDKs, application frameworks and services, which are either available as part of the platform or packaged and sold separately.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.775,
+     "gold": false
+    }
+   ],
+   "ft_top3": [
+    {
+     "text": "Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, AV, robotics, metaverse and 3D internet applications.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.75,
+     "gold": false
+    },
+    {
+     "text": "NVIDIA has a platform strategy, bringing together hardware, systems, software, algorithms, libraries, and services to create unique value for the markets we serve.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.741,
+     "gold": false
+    },
+    {
+     "text": "Many leading 3D design and content creation applications developed by our ecosystem partners now support RTX, allowing professionals to accelerate and transform their workflows with NVIDIA RTX GPUs and software.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.732,
+     "gold": false
+    }
+   ]
+  },
+  {
+   "question": "What amount did NVIDIA total in inventory provisions and purchase obligations in fiscal year 2023?",
+   "answer": "Inventory provisions for excess inventory and purchase obligations totaled $2.17 billion in fiscal year 2023.",
+   "ticker": "NVDA",
+   "rank_before": 5,
+   "rank_after": 1,
+   "base_top3": [
+    {
+     "text": "Termination of the Arm Share Purchase Agreement In February 2022, NVIDIA and SoftBank announced the termination of the Share Purchase Agreement whereby NVIDIA would have acquired Arm from SoftBank due to significant regulatory challenges preventing the completion of the transaction.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.763,
+     "gold": false
+    },
+    {
+     "text": "Termination of the Arm Share Purchase Agreement In February 2022, NVIDIA and SoftBank Group Corp., or SoftBank, announced the termination of the Share Purchase Agreement whereby NVIDIA would have acquired Arm Limited, or Arm, from SoftBank. The parties agreed to terminate because of significant regulatory challenges preventing the completion of the transaction.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.747,
+     "gold": false
+    },
+    {
+     "text": "Compute & Networking - The gross margin of our Compute & Networking segment decreased during fiscal year 2023 when compared to fiscal year 2022, primarily due to inventory provisions.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.743,
+     "gold": false
+    }
+   ],
+   "ft_top3": [
+    {
+     "text": "Inventory provisions for excess inventory and purchase obligations totaled $2.17 billion in fiscal year 2023.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.727,
+     "gold": true
+    },
+    {
+     "text": "Termination of the Arm Share Purchase Agreement In February 2022, NVIDIA and SoftBank announced the termination of the Share Purchase Agreement whereby NVIDIA would have acquired Arm from SoftBank due to significant regulatory challenges preventing the completion of the transaction.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.663,
+     "gold": false
+    },
+    {
+     "text": "Termination of the Arm Share Purchase Agreement In February 2022, NVIDIA and SoftBank Group Corp., or SoftBank, announced the termination of the Share Purchase Agreement whereby NVIDIA would have acquired Arm Limited, or Arm, from SoftBank. The parties agreed to terminate because of significant regulatory challenges preventing the completion of the transaction.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.649,
+     "gold": false
+    }
+   ]
+  },
+  {
+   "question": "What was the primary cause for the increase in research and development expense in fiscal year 2023?",
+   "answer": "The increase was primarily due to increased compensation, employee growth, engineering development costs, and data center infrastructure.",
+   "ticker": "NVDA",
+   "rank_before": 2,
+   "rank_after": 1,
+   "base_top3": [
+    {
+     "text": "Research and Development The year-over-year growth in R&D expense in 2023 was driven primarily by increases in headcount-related expenses.",
+     "ticker": "AAPL",
+     "filing": "2023_10K",
+     "score": 0.868,
+     "gold": false
+    },
+    {
+     "text": "The increase in research and development expense for fiscal year 2023 was primarily driven by increased compensation, employee growth, engineering development costs, and data center infrastructure.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.83,
+     "gold": true
+    },
+    {
+     "text": "The increase in sales, general and administrative expense for fiscal year 2023 was primarily driven by increased compensation and employee growth.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.749,
+     "gold": false
+    }
+   ],
+   "ft_top3": [
+    {
+     "text": "The increase in research and development expense for fiscal year 2023 was primarily driven by increased compensation, employee growth, engineering development costs, and data center infrastructure.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.825,
+     "gold": true
+    },
+    {
+     "text": "Research and Development The year-over-year growth in R&D expense in 2023 was driven primarily by increases in headcount-related expenses.",
+     "ticker": "AAPL",
+     "filing": "2023_10K",
+     "score": 0.822,
+     "gold": false
+    },
+    {
+     "text": "The increase in sales, general and administrative expense for fiscal year 2023 was primarily driven by increased compensation and employee growth.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.702,
+     "gold": false
+    }
+   ]
+  },
+  {
+   "question": "What document contains details about NVIDIA's equity compensation plans?",
+   "answer": "Details about NVIDIA's equity compensation plans are contained in the 2023 Proxy Statement under the caption \"Equity Compensation Plan Information.\"",
+   "ticker": "NVDA",
+   "rank_before": 5,
+   "rank_after": 1,
+   "base_top3": [
+    {
+     "text": "Ownership of NVIDIA Securities Information regarding ownership of NVIDIA securities required by this item will be contained in our 2023 Proxy Statement under the caption \u201cSecurity Ownership of Certain Beneficial Owners and Management,\u201d and is hereby incorporated by reference.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.758,
+     "gold": false
+    },
+    {
+     "text": "We want NVIDIA to be a place where people can build their careers over their lifetime. Our employees tend to come and stay. In fiscal year 2023, our overall turnover rate was 5.3%.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.736,
+     "gold": false
+    },
+    {
+     "text": "Available Information Our annual reports on Form 10-K, quarterly reports on Form 10-Q, current reports on Form 8-K and, if applicable, amendments to those reports filed or furnished pursuant to Section 13(a) or 15(d) of the Securities Exchange Act of 1934, as amended, or the Exchange Act, are available free of charge on or through our website, http://www.nvidia.com, as soon as reasonably practicable after we electronically file such material with, or furnish it to, the Securities and Exchange Commission, or the SEC.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.73,
+     "gold": false
+    }
+   ],
+   "ft_top3": [
+    {
+     "text": "Equity Compensation Plan Information Information regarding our equity compensation plans required by this item will be contained in our 2023 Proxy Statement under the caption \"Equity Compensation Plan Information,\" and is hereby incorporated by reference.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.693,
+     "gold": true
+    },
+    {
+     "text": "Ownership of NVIDIA Securities Information regarding ownership of NVIDIA securities required by this item will be contained in our 2023 Proxy Statement under the caption \u201cSecurity Ownership of Certain Beneficial Owners and Management,\u201d and is hereby incorporated by reference.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.67,
+     "gold": false
+    },
+    {
+     "text": "Available Information Our annual reports on Form 10-K, quarterly reports on Form 10-Q, current reports on Form 8-K and, if applicable, amendments to those reports filed or furnished pursuant to Section 13(a) or 15(d) of the Securities Exchange Act of 1934, as amended, or the Exchange Act, are available free of charge on or through our website, http://www.nvidia.com, as soon as reasonably practicable after we electronically file such material with, or furnish it to, the Securities and Exchange Commission, or the SEC.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.639,
+     "gold": false
+    }
+   ]
+  },
+  {
+   "question": "How is the information about NVIDIA's equity compensation plans provided in the proxy statement?",
+   "answer": "The information about NVIDIA's equity compensation plans is incorporated by reference in the proxy statement.",
+   "ticker": "NVDA",
+   "rank_before": 2,
+   "rank_after": 1,
+   "base_top3": [
+    {
+     "text": "Ownership of NVIDIA Securities Information regarding ownership of NVIDIA securities required by this item will be contained in our 2023 Proxy Statement under the caption \u201cSecurity Ownership of Certain Beneficial Owners and Management,\u201d and is hereby incorporated by reference.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.815,
+     "gold": false
+    },
+    {
+     "text": "Equity Compensation Plan Information Information regarding our equity compensation plans required by this item will be contained in our 2023 Proxy Statement under the caption \"Equity Compensation Plan Information,\" and is hereby incorporated by reference.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.774,
+     "gold": true
+    },
+    {
+     "text": "Available Information Our annual reports on Form 10-K, quarterly reports on Form 10-Q, current reports on Form 8-K and, if applicable, amendments to those reports filed or furnished pursuant to Section 13(a) or 15(d) of the Securities Exchange Act of 1934, as amended, or the Exchange Act, are available free of charge on or through our website, http://www.nvidia.com, as soon as reasonably practicable after we electronically file such material with, or furnish it to, the Securities and Exchange Commission, or the SEC.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.74,
+     "gold": false
+    }
+   ],
+   "ft_top3": [
+    {
+     "text": "Equity Compensation Plan Information Information regarding our equity compensation plans required by this item will be contained in our 2023 Proxy Statement under the caption \"Equity Compensation Plan Information,\" and is hereby incorporated by reference.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.757,
+     "gold": true
+    },
+    {
+     "text": "Ownership of NVIDIA Securities Information regarding ownership of NVIDIA securities required by this item will be contained in our 2023 Proxy Statement under the caption \u201cSecurity Ownership of Certain Beneficial Owners and Management,\u201d and is hereby incorporated by reference.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.751,
+     "gold": false
+    },
+    {
+     "text": "Available Information Our annual reports on Form 10-K, quarterly reports on Form 10-Q, current reports on Form 8-K and, if applicable, amendments to those reports filed or furnished pursuant to Section 13(a) or 15(d) of the Securities Exchange Act of 1934, as amended, or the Exchange Act, are available free of charge on or through our website, http://www.nvidia.com, as soon as reasonably practicable after we electronically file such material with, or furnish it to, the Securities and Exchange Commission, or the SEC.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.658,
+     "gold": false
+    }
+   ]
+  },
+  {
+   "question": "What were the primary drivers of the notable increase in research and development expenses for fiscal year 2023?",
+   "answer": "The major factors contributing to the increase in research and development expenses for fiscal year 2023 were heightened compensation, employee growth, and advancements in engineering development costs and data center infrastructure.",
+   "ticker": "NVDA",
+   "rank_before": 2,
+   "rank_after": 1,
+   "base_top3": [
+    {
+     "text": "Research and Development The year-over-year growth in R&D expense in 2023 was driven primarily by increases in headcount-related expenses.",
+     "ticker": "AAPL",
+     "filing": "2023_10K",
+     "score": 0.859,
+     "gold": false
+    },
+    {
+     "text": "The increase in research and development expense for fiscal year 2023 was primarily driven by increased compensation, employee growth, engineering development costs, and data center infrastructure.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.834,
+     "gold": true
+    },
+    {
+     "text": "The increase in sales, general and administrative expense for fiscal year 2023 was primarily driven by increased compensation and employee growth.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.751,
+     "gold": false
+    }
+   ],
+   "ft_top3": [
+    {
+     "text": "The increase in research and development expense for fiscal year 2023 was primarily driven by increased compensation, employee growth, engineering development costs, and data center infrastructure.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.827,
+     "gold": true
+    },
+    {
+     "text": "Research and Development The year-over-year growth in R&D expense in 2023 was driven primarily by increases in headcount-related expenses.",
+     "ticker": "AAPL",
+     "filing": "2023_10K",
+     "score": 0.801,
+     "gold": false
+    },
+    {
+     "text": "The increase in sales, general and administrative expense for fiscal year 2023 was primarily driven by increased compensation and employee growth.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.704,
+     "gold": false
+    }
+   ]
+  }
+ ],
+ "regressions": [],
+ "pca": {
+  "tickers": [
+   "NVDA",
+   "NVDA",
+   "NVDA",
+   "NVDA",
+   "NVDA",
+   "NVDA",
+   "NVDA",
+   "NVDA",
+   "NVDA",
+   "NVDA",
+   "NVDA",
+   "NVDA",
+   "NVDA",
+   "NVDA",
+   "NVDA",
+   "NVDA",
+   "AAPL",
+   "AAPL",
+   "AAPL",
+   "AAPL",
+   "AAPL",
+   "AAPL",
+   "AAPL",
+   "AAPL",
+   "AAPL",
+   "TSLA",
+   "TSLA",
+   "TSLA",
+   "TSLA",
+   "TSLA",
+   "LULU"
+  ],
+  "n": 31,
+  "before": [
+   [
+    0.9028000235557556,
+    0.8424999713897705
+   ],
+   [
+    0.7928000092506409,
+    0.9718000292778015
+   ],
+   [
+    0.7224000096321106,
+    0.6129000186920166
+   ],
+   [
+    0.9492999911308289,
+    0.9229999780654907
+   ],
+   [
+    0.5454999804496765,
+    0.9196000099182129
+   ],
+   [
+    0.8912000060081482,
+    0.801800012588501
+   ],
+   [
+    0.4896000027656555,
+    0.5218999981880188
+   ],
+   [
+    0.22630000114440918,
+    0.15649999678134918
+   ],
+   [
+    0.45669999718666077,
+    0.050599999725818634
+   ],
+   [
+    0.15600000321865082,
+    0.9914000034332275
+   ],
+   [
+    0.1395999938249588,
+    0.8988999724388123
+   ],
+   [
+    0.049300000071525574,
+    0.7421000003814697
+   ],
+   [
+    0.04390000179409981,
+    0.8766000270843506
+   ],
+   [
+    0.44369998574256897,
+    0.9404000043869019
+   ],
+   [
+    0.4120999872684479,
+    1.0
+   ],
+   [
+    0.510699987411499,
+    0.09260000288486481
+   ],
+   [
+    0.7821000218391418,
+    0.6111000180244446
+   ],
+   [
+    0.7792999744415283,
+    0.633400022983551
+   ],
+   [
+    0.7023000121116638,
+    0.7131999731063843
+   ],
+   [
+    0.4316999912261963,
+    0.855400025844574
+   ],
+   [
+    0.4668000042438507,
+    0.0
+   ],
+   [
+    0.5160999894142151,
+    0.07909999787807465
+   ],
+   [
+    0.19179999828338623,
+    0.257099986076355
+   ],
+   [
+    0.25780001282691956,
+    0.33660000562667847
+   ],
+   [
+    0.6395999789237976,
+    0.6284000277519226
+   ],
+   [
+    0.42809998989105225,
+    0.9162999987602234
+   ],
+   [
+    0.5946000218391418,
+    0.49729999899864197
+   ],
+   [
+    0.5060999989509583,
+    0.33550000190734863
+   ],
+   [
+    0.3849000036716461,
+    0.09839999675750732
+   ],
+   [
+    0.5027999877929688,
+    0.5449000000953674
+   ],
+   [
+    0.6543999910354614,
+    0.6614000201225281
+   ],
+   [
+    0.998199999332428,
+    0.7942000031471252
+   ],
+   [
+    0.9054999947547913,
+    0.8942999839782715
+   ],
+   [
+    0.7635999917984009,
+    0.6883999705314636
+   ],
+   [
+    0.8370000123977661,
+    0.8050000071525574
+   ],
+   [
+    0.40540000796318054,
+    0.814300000667572
+   ],
+   [
+    1.0,
+    0.7134000062942505
+   ],
+   [
+    0.34599998593330383,
+    0.09860000014305115
+   ],
+   [
+    0.27070000767707825,
+    0.16200000047683716
+   ],
+   [
+    0.47279998660087585,
+    0.12110000103712082
+   ],
+   [
+    0.0,
+    0.991100013256073
+   ],
+   [
+    0.0,
+    0.991100013256073
+   ],
+   [
+    0.0,
+    0.991100013256073
+   ],
+   [
+    0.0,
+    0.991100013256073
+   ],
+   [
+    0.08860000222921371,
+    0.8748999834060669
+   ],
+   [
+    0.08860000222921371,
+    0.8748999834060669
+   ],
+   [
+    0.47279998660087585,
+    0.12110000103712082
+   ],
+   [
+    0.8222000002861023,
+    0.6848999857902527
+   ],
+   [
+    0.7882000207901001,
+    0.6085000038146973
+   ],
+   [
+    0.7398999929428101,
+    0.597100019454956
+   ],
+   [
+    0.4291999936103821,
+    0.7750999927520752
+   ],
+   [
+    0.476500004529953,
+    0.12950000166893005
+   ],
+   [
+    0.4875999987125397,
+    0.11259999871253967
+   ],
+   [
+    0.3125999867916107,
+    0.3183000087738037
+   ],
+   [
+    0.3686999976634979,
+    0.3237999975681305
+   ],
+   [
+    0.667900025844574,
+    0.6341999769210815
+   ],
+   [
+    0.5145999789237976,
+    0.7684999704360962
+   ],
+   [
+    0.6342999935150146,
+    0.28290000557899475
+   ],
+   [
+    0.5806999802589417,
+    0.18400000035762787
+   ],
+   [
+    0.3774999976158142,
+    0.12710000574588776
+   ],
+   [
+    0.46219998598098755,
+    0.35679998993873596
+   ],
+   [
+    0.7932000160217285,
+    0.6227999925613403
+   ]
+  ],
+  "after": [
+   [
+    0.9190999865531921,
+    0.9230999946594238
+   ],
+   [
+    0.7741000056266785,
+    0.9876000285148621
+   ],
+   [
+    0.7657999992370605,
+    0.7059999704360962
+   ],
+   [
+    0.9372000098228455,
+    1.0
+   ],
+   [
+    0.5248000025749207,
+    0.8726999759674072
+   ],
+   [
+    0.878600001335144,
+    0.8392000198364258
+   ],
+   [
+    0.5182999968528748,
+    0.4896000027656555
+   ],
+   [
+    0.30570000410079956,
+    0.1289999932050705
+   ],
+   [
+    0.5684999823570251,
+    0.0908999964594841
+   ],
+   [
+    0.14229999482631683,
+    0.9890000224113464
+   ],
+   [
+    0.13979999721050262,
+    0.8956000208854675
+   ],
+   [
+    0.04580000042915344,
+    0.7669000029563904
+   ],
+   [
+    0.034699998795986176,
+    0.870199978351593
+   ],
+   [
+    0.3926999866962433,
+    0.9412000179290771
+   ],
+   [
+    0.3499000072479248,
+    0.9973999857902527
+   ],
+   [
+    0.6225000023841858,
+    0.15710000693798065
+   ],
+   [
+    0.8489000201225281,
+    0.7240999937057495
+   ],
+   [
+    0.8476999998092651,
+    0.7778000235557556
+   ],
+   [
+    0.7623000144958496,
+    0.8341000080108643
+   ],
+   [
+    0.4700999855995178,
+    0.8567000031471252
+   ],
+   [
+    0.5983999967575073,
+    0.0
+   ],
+   [
+    0.6377999782562256,
+    0.0658000037074089
+   ],
+   [
+    0.24779999256134033,
+    0.24459999799728394
+   ],
+   [
+    0.2971000075340271,
+    0.359499990940094
+   ],
+   [
+    0.7055000066757202,
+    0.7181000113487244
+   ],
+   [
+    0.4602999985218048,
+    0.9361000061035156
+   ],
+   [
+    0.6412000060081482,
+    0.5576000213623047
+   ],
+   [
+    0.5722000002861023,
+    0.33219999074935913
+   ],
+   [
+    0.47130000591278076,
+    0.10899999737739563
+   ],
+   [
+    0.5521000027656555,
+    0.5745999813079834
+   ],
+   [
+    0.6729999780654907,
+    0.743399977684021
+   ],
+   [
+    0.9922000169754028,
+    0.9354000091552734
+   ],
+   [
+    0.8968999981880188,
+    0.9853000044822693
+   ],
+   [
+    0.7986000180244446,
+    0.8133999705314636
+   ],
+   [
+    0.854200005531311,
+    0.9650999903678894
+   ],
+   [
+    0.39879998564720154,
+    0.772599995136261
+   ],
+   [
+    1.0,
+    0.8646000027656555
+   ],
+   [
+    0.4162999987602234,
+    0.15139999985694885
+   ],
+   [
+    0.3165000081062317,
+    0.21199999749660492
+   ],
+   [
+    0.5421000123023987,
+    0.2451999932527542
+   ],
+   [
+    0.0,
+    0.9940999746322632
+   ],
+   [
+    0.0,
+    0.9940999746322632
+   ],
+   [
+    0.0,
+    0.9940999746322632
+   ],
+   [
+    0.0,
+    0.9940999746322632
+   ],
+   [
+    0.09560000151395798,
+    0.9090999960899353
+   ],
+   [
+    0.09560000151395798,
+    0.9090999960899353
+   ],
+   [
+    0.5421000123023987,
+    0.2451999932527542
+   ],
+   [
+    0.8727999925613403,
+    0.8324999809265137
+   ],
+   [
+    0.8478999733924866,
+    0.7871999740600586
+   ],
+   [
+    0.7840999960899353,
+    0.7922999858856201
+   ],
+   [
+    0.46129998564720154,
+    0.8162000179290771
+   ],
+   [
+    0.5849000215530396,
+    0.11249999701976776
+   ],
+   [
+    0.5878999829292297,
+    0.11800000071525574
+   ],
+   [
+    0.33469998836517334,
+    0.3474999964237213
+   ],
+   [
+    0.37560001015663147,
+    0.391400009393692
+   ],
+   [
+    0.7279000282287598,
+    0.7419000267982483
+   ],
+   [
+    0.5333999991416931,
+    0.8529000282287598
+   ],
+   [
+    0.6743999719619751,
+    0.36500000953674316
+   ],
+   [
+    0.6348000168800354,
+    0.2847000062465668
+   ],
+   [
+    0.46560001373291016,
+    0.16200000047683716
+   ],
+   [
+    0.531000018119812,
+    0.3736000061035156
+   ],
+   [
+    0.8125,
+    0.796500027179718
+   ]
+  ]
+ },
+ "demo_query": "What area did NVIDIA initially focus on?",
+ "demo_search": {
+  "base": [
+   {
+    "text": "Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, AV, robotics, metaverse and 3D internet applications.",
+    "ticker": "NVDA",
+    "score": 0.768
+   },
+   {
+    "text": "Headquartered in Santa Clara, California, NVIDIA was incorporated in California in April 1993 and reincorporated in Delaware in April 1998.",
+    "ticker": "NVDA",
+    "score": 0.758
+   },
+   {
+    "text": "Data Center The NVIDIA computing platform is focused on accelerating the most compute-intensive workloads, such as AI, data analytics, graphics and scientific computing, across hyperscale, cloud, enterprise, public sector, and edge data centers. The platform consists of our energy efficient GPUs, data processing units, or DPUs, interconnects and systems, our CUDA programming model, and a growing body of software libraries, software development kits, or SDKs, application frameworks and services, which are either available as part of the platform or packaged and sold separately.",
+    "ticker": "NVDA",
+    "score": 0.742
+   }
+  ],
+  "ft": [
+   {
+    "text": "Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, AV, robotics, metaverse and 3D internet applications.",
+    "ticker": "NVDA",
+    "score": 0.736
+   },
+   {
+    "text": "Headquartered in Santa Clara, California, NVIDIA was incorporated in California in April 1993 and reincorporated in Delaware in April 1998.",
+    "ticker": "NVDA",
+    "score": 0.724
+   },
+   {
+    "text": "Our invention of the GPU in 1999 defined modern computer graphics and established NVIDIA as the leader in computer graphics.",
+    "ticker": "NVDA",
+    "score": 0.704
+   }
+  ]
+ },
+ "demo_vector_head": [
+  0.014999999664723873,
+  0.054999999701976776,
+  0.03099999949336052,
+  -0.017999999225139618,
+  0.04500000178813934,
+  0.013000000268220901,
+  -0.03999999910593033,
+  0.04600000008940697,
+  0.052000001072883606,
+  0.0020000000949949026,
+  -0.035999998450279236,
+  0.0020000000949949026
+ ],
+ "total_seconds": 269.5
+}

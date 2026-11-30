@@ -1,0 +1,711 @@
+<title>Fine-Tuned 10-K Search</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a field guide. Sticky step rail on the left (desktop), one reading column, each step = explain -> picture -> real result. */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --sunk:#e9edf3; --line:#d6dde7;
+  --fg:#152030; --muted:#56637a; --faint:#8a95a8;
+  --accent:#1b64be; --accent-soft:#dbe8fa;
+  --ft:#257de0; --base:#f47230; --gold:#008a17; --warn:#b54708; --bad:#c0392b;
+  --s3:#00b894;
+  --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10151d; --surface:#18202b; --sunk:#0c1118; --line:#2a3544;
+  --fg:#e7ecf3; --muted:#a3afc2; --faint:#6f7c90;
+  --accent:#6aabf1; --accent-soft:#1a2d47;
+  --ft:#338ced; --base:#e76624; --gold:#0aac23; --warn:#e8a33d; --bad:#eb6263; --s3:#00a888;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10151d; --surface:#18202b; --sunk:#0c1118; --line:#2a3544;
+  --fg:#e7ecf3; --muted:#a3afc2; --faint:#6f7c90;
+  --accent:#6aabf1; --accent-soft:#1a2d47;
+  --ft:#338ced; --base:#e76624; --gold:#0aac23; --warn:#e8a33d; --bad:#eb6263; --s3:#00a888;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.65 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.45rem,3vw,1.9rem);letter-spacing:-.01em}
+h3{font-size:1.1rem}
+p{margin:0;max-width:68ch}
+code,.mono{font-family:var(--mono);font-size:.88em}
+a{color:var(--accent)}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;max-width:1180px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 80px}
+nav.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;display:flex;flex-direction:column;gap:2px;font-size:13px}
+nav.rail .lbl{font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+nav.rail a{display:flex;gap:10px;align-items:baseline;padding:6px 10px;border-radius:6px;color:var(--muted);text-decoration:none}
+nav.rail a:hover,nav.rail a:focus-visible{background:var(--sunk);color:var(--fg)}
+nav.rail a.on{background:var(--accent-soft);color:var(--fg)}
+nav.rail a span{font-family:var(--mono);font-size:11px;color:var(--faint);min-width:18px}
+main{display:flex;flex-direction:column;gap:72px;min-width:0}
+section{display:flex;flex-direction:column;gap:20px;scroll-margin-top:24px;min-width:0}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.08rem;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;font-size:14px}
+.note b{font-family:var(--display)}
+.kicker{font-size:13px;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--body);padding:5px 9px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart{position:relative;height:300px}
+.chart.sm{height:240px}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button.seg{font:500 13px var(--body);padding:7px 14px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+button.seg[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button.seg:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.scoreboard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.sb-row{display:grid;grid-template-columns:80px 1fr 56px;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.sb-bar{height:14px;background:var(--sunk);border-radius:4px;overflow:hidden}
+.sb-bar div{height:100%;border-radius:0 4px 4px 0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.sb-val{font:600 15px var(--mono);color:var(--fg);text-align:right;font-variant-numeric:tabular-nums}
+.big{font:700 clamp(2.6rem,6vw,3.6rem)/1 var(--display);letter-spacing:-.03em}
+.big small{font-size:.4em;color:var(--muted);font-weight:500;letter-spacing:0}
+
+/* pipeline */
+.pipe{overflow-x:auto}
+.pipe svg{min-width:760px;width:100%;height:auto;display:block}
+.pipe .node rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.pipe .node:hover rect,.pipe .node:focus rect{stroke:var(--accent);fill:var(--accent-soft)}
+.pipe .node{cursor:pointer}
+.pipe text{fill:var(--fg);font-family:var(--body)}
+.pipe .n{font:600 11px var(--mono);fill:var(--accent)}
+.pipe .t{font:600 13px var(--display)}
+.pipe .s{font-size:11px;fill:var(--muted)}
+.pipe .ar{stroke:var(--faint);stroke-width:1.5;fill:none}
+.pipe .zone{fill:var(--sunk)}
+.pipe .zl{font:600 10px var(--body);letter-spacing:.08em;fill:var(--faint)}
+
+/* glossary */
+.gloss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.gloss{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.gloss{grid-template-columns:minmax(0,1fr)}}
+.gl{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.gl b{font-family:var(--display);font-size:15px}
+.gl p{font-size:13.5px;color:var(--muted)}
+.gl em{font-style:normal;font-size:12.5px;color:var(--fg);background:var(--sunk);padding:6px 8px;border-radius:6px}
+
+/* data row card */
+.rowcard{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 16px;font-size:14px}
+.rowcard dt{font:600 11px/1.9 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.rowcard dd{margin:0;min-width:0}
+.stat{display:flex;flex-direction:column;gap:4px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.stat b{font:600 1.5rem var(--display);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* split viz */
+.split{display:flex;flex-direction:column;gap:10px}
+.cells{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--ft);max-width:100%}
+.cells i.t{background:var(--base)}
+.cells i.leak{background:var(--bad)}
+
+/* vector strip */
+.vec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:120px;border-bottom:1px solid var(--line)}
+.vec div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.vec div i{width:100%;border-radius:3px 3px 0 0;background:var(--ft)}
+.vec div i.neg{background:var(--base);border-radius:0 0 3px 3px}
+.vec small{font:10px var(--mono);color:var(--muted);margin-top:4px}
+
+/* cosine toy */
+.cos{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:center}
+.cos svg{width:100%;max-width:260px;height:auto}
+input[type=range]{width:100%;accent-color:var(--accent)}
+
+/* rank toy */
+.ranks{display:flex;flex-direction:column;gap:6px}
+.rk{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;font-size:13px;color:var(--muted);text-align:left;font-family:var(--body)}
+.rk b{font-family:var(--mono);color:var(--fg)}
+.rk.hit{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--surface));color:var(--fg)}
+.metrics-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mo{padding:12px;border-radius:8px;background:var(--sunk)}
+.mo b{display:block;font:600 1.4rem var(--mono)}
+.mo span{font-size:12px;color:var(--muted)}
+
+/* batch matrix */
+.mx{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr));gap:4px;font-size:12px}
+.mx .h{color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;line-height:1.25}
+.mx .r{color:var(--muted);display:flex;align-items:center;line-height:1.25}
+.mx .c{aspect-ratio:1.6;border-radius:6px;display:flex;align-items:center;justify-content:center;font:600 13px var(--mono);transition:background .6s,color .6s}
+.mx .c.diag{outline:2px solid var(--gold);outline-offset:-2px}
+
+/* examples */
+.ex{display:flex;flex-direction:column;gap:14px}
+.exq{font:600 1.05rem var(--display)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.col h3{font-size:13px;font-family:var(--body);font-weight:600;color:var(--muted);display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.hit{font-size:13px}
+.src{padding:10px 12px;border-radius:8px;background:var(--sunk);font-size:13px;display:flex;flex-direction:column;gap:4px;border:1px solid transparent}
+.src.gold{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--surface))}
+.src .meta{display:flex;justify-content:space-between;gap:8px;font:500 11.5px var(--mono);color:var(--muted)}
+.src .gl2{color:var(--gold);font-weight:600}
+.srcs{display:flex;flex-direction:column;gap:6px}
+.rankpill{font:600 12px var(--mono);padding:3px 8px;border-radius:999px}
+.rankpill.bad{background:color-mix(in srgb,var(--base) 18%,var(--surface));color:var(--fg)}
+.rankpill.good{background:color-mix(in srgb,var(--gold) 18%,var(--surface));color:var(--fg)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.answer{padding:14px 16px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-size:14px;white-space:pre-wrap}
+.truth{font-size:13.5px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb,var(--gold) 10%,var(--surface));border:1px dashed var(--gold)}
+pre.prompt{white-space:pre-wrap;word-break:break-word;font:12.5px/1.6 var(--mono);background:var(--sunk);padding:16px;border-radius:8px;margin:0;max-height:340px;overflow:auto}
+.prompt .p1{color:var(--accent)} .prompt .p2{color:var(--gold)} .prompt .p3{color:var(--base)}
+
+/* table */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{font:600 11px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+th.num{text-align:right}
+.up{color:var(--gold);font-weight:600}
+
+/* Q&A */
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 18px}
+details+details{margin-top:8px}
+summary{cursor:pointer;padding:14px 0;font:600 15px var(--display);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-family:var(--mono);color:var(--accent)}
+details[open] summary::after{content:"−"}
+details div{padding:0 0 16px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+details div b{color:var(--fg)}
+ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+footer{font-size:12.5px;color:var(--faint);border-top:1px solid var(--line);padding-top:20px}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:24px}
+  nav.rail{display:none}
+  .hero,.cos,.grid2,.cols{grid-template-columns:minmax(0,1fr)}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:480px){.grid3{grid-template-columns:minmax(0,1fr)} .cells{grid-template-columns:repeat(20,1fr)} .mx{grid-template-columns:72px repeat(4,minmax(0,1fr));font-size:11px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+<nav class="rail" aria-label="Steps">
+  <div class="lbl">Field guide</div>
+  <a href="#overview"><span>00</span>The big idea</a>
+  <a href="#words"><span>—</span>Words to know</a>
+  <a href="#data"><span>01</span>The data</a>
+  <a href="#split"><span>02</span>Fair split</a>
+  <a href="#embed"><span>03</span>Embeddings</a>
+  <a href="#measure"><span>04</span>Measuring search</a>
+  <a href="#train"><span>05</span>Fine-tuning</a>
+  <a href="#results"><span>06</span>Results</a>
+  <a href="#rag"><span>07</span>RAG + Gemini</a>
+  <a href="#demo"><span>08</span>Try it in Colab</a>
+  <a href="#interview"><span>—</span>Interview prep</a>
+</nav>
+
+<main>
+<!-- HERO -->
+<section id="overview">
+  <div class="hero">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="eyebrow">Project · RAG with fine-tuned embeddings</div>
+      <h1>We taught a small model to find the right page in company annual reports</h1>
+      <p class="lead">Ask a question like <i>"What area did NVIDIA initially focus on?"</i> The system searches <b id="h-corpus"></b> passages from US 10-K filings, picks the best ones, and Gemini writes the answer with citations. We fine-tuned the search model so it picks the right passage much more often.</p>
+      <div class="btns" style="gap:8px">
+        <span class="tag"><span class="dot" style="background:var(--base)"></span>Base model: bge-small (33M params)</span>
+        <span class="tag"><span class="dot" style="background:var(--ft)"></span>Fine-tuned on <b id="h-train"></b>&nbsp;question → passage pairs</span>
+      </div>
+    </div>
+    <div class="scoreboard" aria-label="Headline result">
+      <div class="kicker">Right passage ranked <b>#1</b> on unseen test questions</div>
+      <div class="big"><span id="h-before"></span> → <span id="h-after" style="color:var(--ft)"></span></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="sb-row"><span>Base</span><div class="sb-bar"><div id="sb-b" style="width:0;background:var(--base)"></div></div><span class="sb-val" id="sb-bv"></span></div>
+        <div class="sb-row"><span>Fine-tuned</span><div class="sb-bar"><div id="sb-f" style="width:0;background:var(--ft)"></div></div><span class="sb-val" id="sb-fv"></span></div>
+      </div>
+      <div class="kicker" id="h-meta"></div>
+    </div>
+  </div>
+
+  <div class="panel pipe" role="img" aria-label="Pipeline: data, split, embed, measure, fine-tune, compare, RAG with Gemini">
+    <svg viewBox="0 0 1000 200" id="pipe"></svg>
+  </div>
+  <div class="note"><b>The one idea to remember.</b> A RAG system can only answer well if search hands the LLM the right passage. Most RAG failures are search failures. So we improved the search part (the "R") with fine-tuning, measured it with numbers, and then plugged in Gemini for the answer (the "G").</div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="words">
+  <div class="eyebrow">Before we start</div>
+  <h2>Eight words you will hear in every AI interview</h2>
+  <div class="gloss">
+    <div class="gl"><b>Embedding</b><p>A list of numbers that captures the meaning of a text. Similar meaning gives similar numbers.</p><em>"car" ≈ "vehicle", far from "banana"</em></div>
+    <div class="gl"><b>Vector</b><p>Just that list of numbers. Our model makes 384 numbers for every sentence.</p><em>[0.02, −0.11, 0.07, … ×384]</em></div>
+    <div class="gl"><b>Cosine similarity</b><p>How much two vectors point the same way. 1 = same meaning, 0 = unrelated.</p><em>score("revenue?", "sales grew 8%") = 0.81</em></div>
+    <div class="gl"><b>Retrieval</b><p>Searching a collection by meaning instead of exact keywords.</p><em>Finds "sales" when you typed "revenue"</em></div>
+    <div class="gl"><b>RAG</b><p>Retrieval-Augmented Generation: search first, then let the LLM answer using only what was found.</p><em>search → paste into prompt → answer</em></div>
+    <div class="gl"><b>Fine-tuning</b><p>Taking a pre-trained model and training it a little more on your own data, so it fits your domain.</p><em>general English → 10-K English</em></div>
+    <div class="gl"><b>Loss</b><p>A number that says how wrong the model is. Training changes the model to push it down.</p><em>lower loss = better guesses</em></div>
+    <div class="gl"><b>Epoch / Batch</b><p>Epoch = one full pass over the training data. Batch = how many examples it looks at in one step.</p><em>64 pairs per step here</em></div>
+  </div>
+</section>
+
+<!-- DATA -->
+<section id="data">
+  <div class="eyebrow">Step 01 · The data</div>
+  <h2>7,000 real questions about real annual reports</h2>
+  <p>We downloaded the free Hugging Face dataset <code>virattt/financial-qa-10K</code>. Every row is a question, the passage from a 10-K filing that answers it, the short answer, and which company it came from. A 10-K is the yearly report every US-listed company must file.</p>
+  <div class="grid4" id="data-stats"></div>
+  <div class="grid2">
+    <div class="panel">
+      <h3 style="margin-bottom:12px">One row, exactly as it is in the dataset</h3>
+      <dl class="rowcard" id="rowcard"></dl>
+      <div class="btns" style="margin-top:14px"><button class="seg" id="nextrow" type="button">Show another row</button></div>
+    </div>
+    <div class="panel">
+      <h3>Rows per company (top 12)</h3>
+      <p class="kicker" style="margin:4px 0 10px">Ticker = the company's stock symbol</p>
+      <div class="chart sm"><canvas id="c-tick" aria-label="Rows per company"></canvas></div>
+    </div>
+  </div>
+  <div class="note"><b>Cleaning.</b> We dropped empty rows and duplicate questions. We train on <b>question → passage</b> pairs: the model learns "this question belongs with this passage".</div>
+</section>
+
+<!-- SPLIT -->
+<section id="split">
+  <div class="eyebrow">Step 02 · A fair test</div>
+  <h2>Hide 10% of the passages so the test is honest</h2>
+  <p>If a passage appears in training and the test uses that same passage, the model has already seen the answer. The score looks great but means nothing. This is called <b>data leakage</b>. So we split by <b>passage</b>, not by row: test passages are never seen during training.</p>
+  <div class="grid2">
+    <div class="panel split">
+      <h3>✗ Split by row (leaky)</h3>
+      <div class="cells" id="cells-bad"></div>
+      <p class="kicker">Red = a test question whose passage was also in training. The model only needs to remember it.</p>
+    </div>
+    <div class="panel split">
+      <h3>✓ Split by passage (what we did)</h3>
+      <div class="cells" id="cells-good"></div>
+      <p class="kicker"><span class="dot" style="background:var(--ft)"></span> train &nbsp; <span class="dot" style="background:var(--base)"></span> test. Zero overlap, checked with an <code>assert</code> in code.</p>
+    </div>
+  </div>
+  <div class="grid3" id="split-stats"></div>
+</section>
+
+<!-- EMBEDDINGS -->
+<section id="embed">
+  <div class="eyebrow">Step 03 · How a model "reads"</div>
+  <h2>Text becomes 384 numbers. Close numbers mean close meaning.</h2>
+  <p>The model <code>BAAI/bge-small-en-v1.5</code> turns any sentence into a vector of 384 numbers. Here are the first 12 numbers it produced for our demo question <i id="demo-q"></i>:</p>
+  <div class="panel">
+    <div class="vec" id="vec"></div>
+    <p class="kicker" style="margin-top:10px">Blue bars are positive numbers and orange bars are negative. No single number means anything alone; the meaning lives in the whole pattern.</p>
+  </div>
+  <div class="panel cos">
+    <svg viewBox="-130 -130 260 260" id="cos-svg" aria-label="Two vectors and the angle between them"></svg>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h3>Play with it: cosine similarity</h3>
+      <p class="kicker">Drag the slider to change the angle between the question vector and a passage vector. Search ranks passages by this score, highest first.</p>
+      <label for="ang" class="kicker">Angle between them: <b id="ang-v"></b></label>
+      <input type="range" id="ang" min="0" max="180" value="35">
+      <div class="big" style="font-size:2.4rem" id="cos-v"></div>
+      <p class="kicker" id="cos-t"></p>
+    </div>
+  </div>
+  <div class="panel">
+    <h3 style="margin-bottom:10px">Real search: top 3 passages for the demo question</h3>
+    <div class="cols" id="demo-search"></div>
+  </div>
+</section>
+
+<!-- MEASURE -->
+<section id="measure">
+  <div class="eyebrow">Step 04 · Scoring search</div>
+  <h2>How do we know search got better? Four numbers.</h2>
+  <p>For each test question we search all <b id="m-corpus"></b> passages and check <b>where the correct one landed</b> in the ranked list. Click a position below to see how each metric scores it.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h3 style="margin-bottom:10px">Search results for one question</h3>
+      <div class="ranks" id="ranks"></div>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:14px">
+      <h3>Scores for this one question</h3>
+      <div class="metrics-out" id="mout"></div>
+      <div class="note" style="font-size:13px"><b>Hit@k</b> (also called accuracy@k): 1 if the right passage is in the top k, else 0.<br><b>MRR</b>: 1 ÷ rank. Rank 1 → 1.0, rank 2 → 0.5, rank 4 → 0.25. Rewards putting it at the top.<br><b>NDCG</b>: similar idea, a gentler penalty for lower ranks.<br>We average these over every test question.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAIN -->
+<section id="train">
+  <div class="eyebrow">Step 05 · Fine-tuning</div>
+  <h2>Training trick: every other passage in the batch is a wrong answer</h2>
+  <p>We use <b>MultipleNegativesRankingLoss</b>. The model sees a batch of question → passage pairs. For each question, its own passage is the right answer and <b>all the other passages in the batch are treated as wrong answers</b> (in-batch negatives). Training pulls the right pairs together (the diagonal) and pushes the wrong ones apart. We never had to label the wrong answers.</p>
+  <div class="panel" style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+      <h3>A batch of 4 (ours had <span id="t-batch"></span>): similarity scores</h3>
+      <div class="btns" role="group" aria-label="Training state">
+        <button class="seg" type="button" data-mx="0" aria-pressed="true">Before training</button>
+        <button class="seg" type="button" data-mx="1" aria-pressed="false">After training</button>
+      </div>
+    </div>
+    <div class="mx" id="mx"></div>
+    <p class="kicker">Illustration with real companies. Green boxes = the correct pairs. After training, the diagonal is bright and everything else fades. That's exactly what the loss rewards.</p>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>The real loss curve from our run</h3>
+      <p class="kicker" style="margin:4px 0 10px" id="loss-cap"></p>
+      <div class="chart sm"><canvas id="c-loss" aria-label="Training loss over steps"></canvas></div>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:10px">
+      <h3>The settings we used, and why</h3>
+      <div class="tbl"><table>
+        <tbody id="hp"></tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="note"><b>A real problem we hit.</b> The first run crashed at step 37 of 98 with <code>not enough memory</code>: 64 long passages at once was too much for 16 GB of laptop RAM. The fix was <code>CachedMultipleNegativesRankingLoss</code> (GradCache). It embeds the batch in chunks of 16, so the model still compares each question against all 64 passages, but uses a fraction of the memory. Debugging like this is a strong interview story.</div>
+  <div class="note"><b>Avoiding false negatives.</b> If two rows in the same batch share a passage, one of them would be told its own correct passage is "wrong". The <code>NO_DUPLICATES</code> batch sampler prevents that.</div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="eyebrow">Step 06 · Results</div>
+  <h2>Before vs after, on questions the model never saw</h2>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+      <h3>All six metrics (higher is better)</h3>
+      <div class="legend"><span><i style="background:var(--base)"></i>Base</span><span><i style="background:var(--ft)"></i>Fine-tuned</span></div>
+    </div>
+    <div class="chart"><canvas id="c-metrics" aria-label="Metrics before and after"></canvas></div>
+    <div class="tbl" style="margin-top:14px"><table><thead><tr><th>Metric</th><th class="num">Base</th><th class="num">Fine-tuned</th><th class="num">Gain (pts)</th></tr></thead><tbody id="mt"></tbody></table></div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Where did the correct passage land?</h3>
+      <p class="kicker" style="margin:4px 0 10px" id="rank-cap"></p>
+      <div class="legend" style="margin-bottom:8px"><span><i style="background:var(--base)"></i>Base</span><span><i style="background:var(--ft)"></i>Fine-tuned</span></div>
+      <div class="chart sm"><canvas id="c-rank" aria-label="Rank of the correct passage"></canvas></div>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">
+        <h3>Right vs best wrong passage: scores</h3>
+        <div class="btns" role="group" aria-label="Model"><button class="seg" type="button" data-h="before" aria-pressed="false">Base</button><button class="seg" type="button" data-h="after" aria-pressed="true">Fine-tuned</button></div>
+      </div>
+      <p class="kicker" style="margin:4px 0 10px" id="gap-cap"></p>
+      <div class="legend" style="margin-bottom:8px"><span><i style="background:var(--gold)"></i>Correct passage</span><span><i style="background:var(--faint)"></i>Best wrong passage</span></div>
+      <div class="chart sm"><canvas id="c-hist" aria-label="Score distributions"></canvas></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">
+      <h3>The map of meaning: test questions and their passages in 2-D</h3>
+      <div class="btns" role="group" aria-label="Model"><button class="seg" type="button" data-p="before" aria-pressed="true">Base</button><button class="seg" type="button" data-p="after" aria-pressed="false">Fine-tuned</button></div>
+    </div>
+    <p class="kicker" style="margin:4px 0 10px" id="pca-cap"></p>
+    <div class="legend" id="pca-leg" style="margin-bottom:8px"></div>
+    <div class="chart" style="height:360px"><canvas id="c-pca" aria-label="2D projection of embeddings"></canvas></div>
+  </div>
+  <div class="ex" id="examples"></div>
+</section>
+
+<!-- RAG -->
+<section id="rag">
+  <div class="eyebrow">Step 07 · The full RAG answer</div>
+  <h2>Gemini writes the answer, but only from the passages search found</h2>
+  <p>The top 5 passages are pasted into a prompt with strict rules: answer only from these sources, cite them like [1], and say "Not found" if the answer isn't there. These rules are how RAG keeps the LLM from making things up.</p>
+  <div class="panel">
+    <h3 style="margin-bottom:10px">Anatomy of the prompt we send</h3>
+    <pre class="prompt" id="prompt"></pre>
+    <div class="legend" style="margin-top:10px"><span><i style="background:var(--accent)"></i>Rules</span><span><i style="background:var(--gold)"></i>Retrieved sources</span><span><i style="background:var(--base)"></i>The user's question</span></div>
+  </div>
+  <div class="panel ex" id="gem"></div>
+  <div class="grid2">
+    <div class="note"><b>What "Not found" proves.</b> With the base model, Gemini said "Not found in the provided filings" instead of inventing an answer. The anti-hallucination rule worked. The answer was missing because <b>search</b> didn't bring the right passage. Same LLM and same prompt, but better retrieval gave correct answers. That's the whole point of this project.</div>
+    <div class="note"><b>Look at Q4 carefully.</b> "What is <i>the company's</i> sustainability objective?" doesn't name a company, so search brought passages from P&amp;G and Bank of America, and the answer mixes them. The fix is a <b>metadata filter</b> (search only the chosen company's filings) or asking the user which company they mean. This is a common RAG design question in interviews.</div>
+  </div>
+  <div class="note"><b>Another real problem: API limits.</b> The first try used <code>gemini-3.8-flash</code>. It returned <code>503</code> (busy), then <code>429 RESOURCE_EXHAUSTED</code>, because the free tier allows only a few calls, and the automatic retries used them up faster. The older <code>gemini-2.5-flash</code> returned <code>404</code> because it's retired for new users. The fix was the free-tier-friendly <code>gemini-3.5-flash-lite</code>, a fallback model, fewer retries, and a pause between calls. In production you would also cache answers and watch the quota dashboard.</div>
+</section>
+
+<!-- COLAB -->
+<section id="demo">
+  <div class="eyebrow">Step 08 · Run it yourself, free</div>
+  <h2>The whole thing in one Colab notebook</h2>
+  <div class="grid2">
+    <div class="panel">
+      <ol class="steps">
+        <li>Open <b>colab.research.google.com</b>, then File → Upload notebook and pick <code>notebooks/01_finetune_embeddings.ipynb</code>.</li>
+        <li>Go to Runtime → Change runtime type → <b>T4 GPU</b>. It's free, and training drops from about an hour to about 5 minutes.</li>
+        <li>Click the key icon (Secrets) in the left bar → add <code>GEMINI_API_KEY</code> → turn on Notebook access.</li>
+        <li>Run the cells top to bottom. Read the text above each cell first.</li>
+        <li>The last cell prints a public <code>gradio.live</code> link. Open it, even on your phone, and ask questions with base and fine-tuned answers side by side.</li>
+      </ol>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:10px">
+      <h3>What this run was</h3>
+      <div class="tbl"><table><tbody id="runinfo"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERVIEW -->
+<section id="interview">
+  <div class="eyebrow">Interview prep</div>
+  <h2>How to explain this project in an interview</h2>
+  <div class="panel" style="font-size:14.5px"><b style="font-family:var(--display)">30-second pitch:</b> <span id="pitch"></span></div>
+  <div id="qa"></div>
+</section>
+
+<footer>Numbers on this page come from a real run of <code>scripts/run_pipeline.py</code> and <code>scripts/rag_gemini.py</code> in the project folder. The batch-matrix and leaky-split pictures are illustrations and are labelled as such.</footer>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const R = /*RUN*/null;
+const G = /*GEM*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = v => (v * 100).toFixed(1) + "%";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt = n => n.toLocaleString("en-US");
+
+/* ---- hero ---- */
+$("#h-corpus").textContent = fmt(R.corpus_size);
+$("#h-train").textContent = fmt(R.train_pairs);
+$("#h-before").textContent = pct(R.before["accuracy@1"]);
+$("#h-after").textContent = pct(R.after["accuracy@1"]);
+$("#sb-bv").textContent = pct(R.before["accuracy@1"]);
+$("#sb-fv").textContent = pct(R.after["accuracy@1"]);
+$("#h-meta").textContent = `${fmt(R.test_queries)} test questions · searched against all ${fmt(R.corpus_size)} passages · ${R.epochs} epoch on a laptop CPU in ${Math.round(R.train_seconds/60)} min`;
+requestAnimationFrame(() => { $("#sb-b").style.width = pct(R.before["accuracy@1"]); $("#sb-f").style.width = pct(R.after["accuracy@1"]); });
+
+/* ---- pipeline diagram ---- */
+(() => {
+  const nodes = [["01","Load data","7k Q&A rows","data"],["02","Split fairly","by passage","split"],["03","Embed","text → 384 nums","embed"],
+    ["04","Measure","Hit@k, MRR","measure"],["05","Fine-tune","contrastive loss","train"],["06","Compare","before vs after","results"],["07","RAG answer","search + Gemini","rag"]];
+  const w = 118, gap = 22, y = 70, x0 = 12;
+  let s = `<rect class="zone" x="${x0-6}" y="22" width="${4*(w+gap)-gap+12}" height="150" rx="10"/><text class="zl" x="${x0+4}" y="40">RETRIEVAL · THE "R" WE IMPROVED</text>`;
+  s += `<rect class="zone" x="${x0+6*(w+gap)-6}" y="22" width="${w+12}" height="150" rx="10"/><text class="zl" x="${x0+6*(w+gap)+4}" y="40">GENERATION · "G"</text>`;
+  nodes.forEach((n, i) => {
+    const x = x0 + i*(w+gap);
+    if (i) s += `<path class="ar" d="M${x-gap+2} ${y+40} L${x-4} ${y+40} M${x-10} ${y+34} L${x-4} ${y+40} L${x-10} ${y+46}"/>`;
+    s += `<g class="node" tabindex="0" role="link" aria-label="${n[1]}" data-go="${n[3]}"><rect x="${x}" y="${y}" width="${w}" height="80" rx="10"/>
+      <text class="n" x="${x+12}" y="${y+22}">${n[0]}</text><text class="t" x="${x+12}" y="${y+46}">${n[1]}</text><text class="s" x="${x+12}" y="${y+64}">${n[2]}</text></g>`;
+  });
+  s += `<path class="ar" d="M${x0+4*(w+gap)+w/2} ${y+80} L${x0+4*(w+gap)+w/2} ${y+98} L${x0+2*(w+gap)+w/2} ${y+98} L${x0+2*(w+gap)+w/2} ${y+86} M${x0+2*(w+gap)+w/2-5} ${y+91} L${x0+2*(w+gap)+w/2} ${y+86} L${x0+2*(w+gap)+w/2+5} ${y+91}" stroke-dasharray="4 3"/>
+        <text class="s" x="${x0+3*(w+gap)-30}" y="${y+114}">re-embed with the trained model</text>`;
+  $("#pipe").innerHTML = s;
+  document.querySelectorAll("#pipe .node").forEach(g => {
+    const go = () => document.getElementById(g.dataset.go).scrollIntoView({behavior:"smooth"});
+    g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  });
+})();
+
+/* ---- data ---- */
+$("#data-stats").innerHTML = [[fmt(R.raw_rows),"rows downloaded"],[fmt(R.clean_rows),"after removing duplicates"],[fmt(R.unique_contexts),"unique passages"],[R.tickers,"companies"]]
+  .map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+let rowI = 0;
+const showRow = () => { const r = R.example_rows[rowI % R.example_rows.length];
+  $("#rowcard").innerHTML = `<dt>Question</dt><dd><b>${esc(r.question)}</b></dd><dt>Answer</dt><dd>${esc(r.answer)}</dd><dt>Passage</dt><dd style="color:var(--muted)">${esc(r.context)}</dd><dt>Company</dt><dd><code>${esc(r.ticker)}</code> · ${esc(r.filing)}</dd>`; };
+showRow(); $("#nextrow").onclick = () => { rowI++; showRow(); };
+
+/* ---- split ---- */
+(() => { let good = "", bad = ""; const rnd = (i) => (Math.sin(i*12.9898)*43758.5453) % 1;
+  for (let i = 0; i < 200; i++) { const t = Math.abs(rnd(i)) < .1;
+    good += `<i class="${i >= 180 ? "t" : ""}"></i>`;
+    bad += `<i class="${t ? (Math.abs(rnd(i+7)) < .6 ? "leak" : "t") : ""}"></i>`; }
+  $("#cells-good").innerHTML = good; $("#cells-bad").innerHTML = bad; })();
+$("#split-stats").innerHTML = [[fmt(R.train_pairs),"training pairs (90%)"],[fmt(R.test_queries),"test questions (10%)"],[fmt(R.corpus_size),"passages searched at test time"]]
+  .map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+
+/* ---- embeddings ---- */
+$("#demo-q").textContent = `"${R.demo_query}"`;
+(() => { const v = R.demo_vector_head, m = Math.max(...v.map(Math.abs));
+  $("#vec").innerHTML = v.map((x, i) => `<div title="dimension ${i+1}: ${x}"><i class="${x<0?"neg":""}" style="height:${Math.abs(x)/m*80}%"></i><small>${x.toFixed(2)}</small></div>`).join(""); })();
+const drawCos = () => {
+  const a = +$("#ang").value, r = a*Math.PI/180, L = 100, c = Math.cos(r);
+  $("#ang-v").textContent = a + "°"; $("#cos-v").textContent = c.toFixed(2);
+  $("#cos-t").textContent = c > .8 ? "Very similar meaning: this passage would rank near the top." : c > .4 ? "Somewhat related." : c > -.1 ? "Unrelated topic." : "Opposite direction (rare for real text).";
+  const x2 = L*Math.cos(-r), y2 = L*Math.sin(-r), arc = 34;
+  $("#cos-svg").innerHTML = `<circle r="${L}" fill="none" stroke="var(--line)" stroke-dasharray="3 4"/>
+    <line x1="-120" y1="0" x2="120" y2="0" stroke="var(--line)"/><line x1="0" y1="-120" x2="0" y2="120" stroke="var(--line)"/>
+    <path d="M${arc} 0 A${arc} ${arc} 0 0 0 ${arc*Math.cos(-r)} ${arc*Math.sin(-r)}" fill="none" stroke="var(--faint)" stroke-width="1.5"/>
+    <line x1="0" y1="0" x2="${L}" y2="0" stroke="var(--base)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="${x2}" y2="${y2}" stroke="var(--ft)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="${L}" cy="0" r="5" fill="var(--base)"/><circle cx="${x2}" cy="${y2}" r="5" fill="var(--ft)"/>
+    <text x="${L-6}" y="18" text-anchor="end" font-size="11" fill="var(--muted)">question</text>
+    <text x="${x2*1.12}" y="${y2*1.12 - 6}" text-anchor="middle" font-size="11" fill="var(--muted)">passage</text>`;
+};
+$("#ang").addEventListener("input", drawCos); drawCos();
+const srcHTML = (h, i) => `<div class="src ${h.gold ? "gold" : ""}"><div class="meta"><span>[${i+1}] ${esc(h.ticker)}${h.filing ? " · "+esc(h.filing) : ""}</span><span>score ${h.score}${h.gold ? ' · <span class="gl2">✓ correct</span>' : ""}</span></div><div>${esc(h.text)}</div></div>`;
+$("#demo-search").innerHTML = [["base","Base model","--base"],["ft","Fine-tuned","--ft"]].map(([k,l,c]) =>
+  `<div class="col"><h3><span class="dot" style="background:var(${c})"></span>${l}</h3><div class="srcs">${R.demo_search[k].map(srcHTML).join("")}</div></div>`).join("");
+
+/* ---- measure toy ---- */
+$("#m-corpus").textContent = fmt(R.corpus_size);
+let goldPos = 2;
+const drawRanks = () => {
+  $("#ranks").innerHTML = Array.from({length: 8}, (_, i) => `<button type="button" class="rk ${i+1===goldPos?"hit":""}" data-i="${i+1}"><b>#${i+1}</b><span>${i+1===goldPos ? "✓ The correct passage is here" : "a wrong passage"}</span></button>`).join("");
+  const h = k => goldPos <= k ? 1 : 0;
+  $("#mout").innerHTML = [["Hit@1",h(1)],["Hit@3",h(3)],["Hit@5",h(5)],["MRR", (1/goldPos)]]
+    .map(([l,v]) => `<div class="mo"><b style="color:${v>0?"var(--fg)":"var(--faint)"}">${typeof v === "number" && l==="MRR" ? v.toFixed(2) : v}</b><span>${l}</span></div>`).join("");
+  document.querySelectorAll(".rk").forEach(b => b.onclick = () => { goldPos = +b.dataset.i; drawRanks(); });
+};
+drawRanks();
+
+/* ---- batch matrix (illustration) ---- */
+const MXQ = ["Apple: iPhone revenue?","Tesla: battery supplier?","NVIDIA: first market?","Amazon: AWS growth?"];
+const MXP = ["iPhone net sales…","cells from Panasonic…","started in PC graphics…","AWS sales rose…"];
+const MXV = [[[.62,.48,.51,.55],[.47,.58,.52,.44],[.50,.49,.61,.53],[.52,.46,.50,.59]],
+             [[.91,.21,.18,.25],[.17,.88,.22,.15],[.20,.19,.93,.24],[.26,.14,.21,.90]]];
+const drawMx = st => {
+  let s = `<div></div>` + MXP.map(p => `<div class="h">${p}</div>`).join("");
+  MXQ.forEach((q, i) => { s += `<div class="r">${q}</div>` + MXV[st][i].map((v, j) => {
+    const a = Math.round(Math.max(0,(v-.1))/.85*100);
+    return `<div class="c ${i===j?"diag":""}" style="background:color-mix(in srgb,var(--ft) ${a}%,var(--sunk));color:${a>55?"#fff":"var(--fg)"}">${v.toFixed(2)}</div>`; }).join(""); });
+  $("#mx").innerHTML = s;
+  document.querySelectorAll("[data-mx]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.mx === st)));
+};
+document.querySelectorAll("[data-mx]").forEach(b => b.onclick = () => drawMx(+b.dataset.mx)); drawMx(0);
+$("#t-batch").textContent = R.batch_size;
+$("#hp").innerHTML = [["Epochs",R.epochs,"1 full pass on CPU; 3 in the Colab notebook (GPU)"],["Batch size",R.batch_size,"Each question gets "+(R.batch_size-1)+" wrong answers to learn from"],
+  ["Learning rate","2e-5","Small steps: adjust, don't overwrite what the model knows"],["Warm-up","10%","Start gently, then go full speed"],["Max length",R.max_seq_len+" tokens","Longer passages are cut. Saves memory and time"],
+  ["GradCache chunk",R.mini_batch||"—","Cached loss: still 64 per batch, but gradients are computed 16 at a time so it fits in laptop RAM"],["Training steps",R.total_steps,"= "+fmt(R.train_pairs)+" pairs ÷ "+R.batch_size+" per step"]]
+  .map(([a,b,c]) => `<tr><td><b>${a}</b></td><td class="num">${b}</td><td style="color:var(--muted);font-size:13px">${c}</td></tr>`).join("");
+$("#loss-cap").textContent = `${R.total_steps} steps in ${Math.round(R.train_seconds/60)} minutes. The loss drops fast at first, then levels off as the model learns.`;
+
+/* ---- results tables ---- */
+const KEYS = ["accuracy@1","accuracy@3","accuracy@5","accuracy@10","mrr@10","ndcg@10"];
+const LBL = {"accuracy@1":"Hit@1","accuracy@3":"Hit@3","accuracy@5":"Hit@5","accuracy@10":"Hit@10","mrr@10":"MRR@10","ndcg@10":"NDCG@10"};
+$("#mt").innerHTML = KEYS.map(k => { const g = (R.after[k]-R.before[k])*100;
+  return `<tr><td>${LBL[k]}</td><td class="num">${pct(R.before[k])}</td><td class="num">${pct(R.after[k])}</td><td class="num ${g>0?"up":""}">${g>0?"+":""}${g.toFixed(1)}</td></tr>`; }).join("");
+const BK = ["1","2-3","4-10","11-100","100+"];
+$("#rank-cap").textContent = `Each bar counts test questions. Correct passage at #1: ${R.rank_buckets.before["1"]} → ${R.rank_buckets.after["1"]}. It moved up for ${fmt(R.rank_moves.improved)} questions, stayed the same for ${fmt(R.rank_moves.same)}, and moved down for ${fmt(R.rank_moves.worse)}. No model wins every case.`;
+$("#gap-cap").innerHTML = `Average score of the correct passage minus the best wrong one: <b>${(R.margin.before_gold_mean-R.margin.before_neg_mean).toFixed(3)}</b> before → <b>${(R.margin.after_gold_mean-R.margin.after_neg_mean).toFixed(3)}</b> after. Scores of wrong passages dropped much more than right ones, so the gap grew. That gap is what ranking depends on.`;
+
+(() => { const P = R.pca, n = P.n, med = k => { const d = P[k].slice(0, n).map((q, i) => Math.hypot(q[0]-P[k][n+i][0], q[1]-P[k][n+i][1])).sort((a,b) => a-b); return d[Math.floor(n/2)]; };
+  const b = med("before"), a = med("after");
+  $("#pca-cap").innerHTML = `We squeezed the 384 numbers down to 2 with PCA so we can draw them. Circles are questions and squares are passages, coloured by company. <b>Each thin line joins a question to its correct passage.</b> Switch to Fine-tuned and the lines get shorter: the typical (median) line length drops from <b>${b.toFixed(3)}</b> to <b>${a.toFixed(3)}</b>, which is ${Math.round((1-a/b)*100)}% shorter. A shorter line means the question sits closer to its answer. Squeezing to 2-D loses detail, so read this as a picture, not a measurement.`; })();
+
+/* ---- examples ---- */
+$("#examples").innerHTML = `<h3 style="font-size:1.25rem">Real cases where fine-tuning fixed the search</h3>` + R.examples.slice(0,3).map(e => `
+  <div class="panel ex"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+    <div class="exq">${esc(e.question)}</div>
+    <div class="btns"><span class="rankpill bad">base: rank ${e.rank_before}</span><span class="rankpill good">fine-tuned: rank ${e.rank_after}</span></div></div>
+    <div class="cols">
+      <div class="col"><h3><span class="dot" style="background:var(--base)"></span>Base model's top 3</h3><div class="srcs">${e.base_top3.map(srcHTML).join("")}</div></div>
+      <div class="col"><h3><span class="dot" style="background:var(--ft)"></span>Fine-tuned top 3</h3><div class="srcs">${e.ft_top3.map(srcHTML).join("")}</div></div>
+    </div></div>`).join("");
+
+/* ---- RAG / Gemini ---- */
+(() => {
+  const p = G && G.example_prompt ? G.example_prompt : "";
+  if (p) { const [rules, rest] = p.split("Sources:\n"); const [srcs, q] = rest.split("\n\nQuestion:");
+    const srcShort = srcs.split("\n\n").map(s => s.length > 220 ? s.slice(0,220)+" …" : s).join("\n\n");
+    $("#prompt").innerHTML = `<span class="p1">${esc(rules)}</span>Sources:\n<span class="p2">${esc(srcShort)}</span>\n\n<span class="p3">Question:${esc(q)}</span>`; }
+  if (!G || !G.items) { $("#gem").innerHTML = `<p>Gemini answers were not generated in this run. Run the notebook in Colab to see them.</p>`; return; }
+  let gi = 0;
+  const draw = () => { const it = G.items[gi];
+    $("#gem").innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3>Same question, two search models, same Gemini (${esc(G.model)})</h3>
+      <div class="tabs" role="group" aria-label="Question">${G.items.map((_, i) => `<button class="seg" type="button" data-g="${i}" aria-pressed="${i===gi}">Q${i+1}</button>`).join("")}</div></div>
+      <div class="exq">${esc(it.question)}</div>
+      ${it.true_answer ? `<div class="truth"><b>Answer key from the dataset:</b> ${esc(it.true_answer)}</div>` : ""}
+      <div class="cols">${[["base","Base search → Gemini","--base"],["fine_tuned","Fine-tuned search → Gemini","--ft"]].map(([k,l,c]) =>
+        `<div class="col"><h3><span class="dot" style="background:var(${c})"></span>${l}</h3><div class="answer">${esc(it[k].answer)}</div>
+         <details style="margin-top:8px"><summary style="font-size:13px">Sources it was given (top 3)</summary><div class="srcs">${it[k].sources.map(srcHTML).join("")}</div></details></div>`).join("")}</div>`;
+    document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { gi = +b.dataset.g; draw(); });
+  };
+  draw();
+})();
+
+/* ---- run info + interview ---- */
+$("#runinfo").innerHTML = [["Base model",R.base_model],["Dataset",R.dataset],["Training pairs",fmt(R.train_pairs)],["Test questions",fmt(R.test_queries)],
+  ["Passages searched",fmt(R.corpus_size)],["Vector size",R.embedding_dim],["Hardware",R.device.toUpperCase()+" (laptop, 4 threads)"],["Training time",Math.round(R.train_seconds/60)+" min"],["Answer LLM",G?G.model:"Gemini"]]
+  .map(([a,b]) => `<tr><td style="color:var(--muted)">${a}</td><td><code>${esc(b)}</code></td></tr>`).join("");
+$("#pitch").textContent = `I built a RAG system over ${fmt(R.corpus_size)} passages from US 10-K filings. Because most RAG failures are retrieval failures, I fine-tuned the bge-small embedding model with MultipleNegativesRankingLoss on ${fmt(R.train_pairs)} question–passage pairs, using a leakage-free split by passage. Hit@1 went from ${pct(R.before["accuracy@1"])} to ${pct(R.after["accuracy@1"])} and MRR@10 from ${R.before["mrr@10"].toFixed(3)} to ${R.after["mrr@10"].toFixed(3)} on unseen questions. Gemini then answers only from the retrieved passages with citations and a "not found" fallback. It's all free: Hugging Face data, Colab GPU, and a Gradio demo.`;
+const QA = [
+ ["Why fine-tune the embedding model instead of the LLM?","<b>Cheaper and targeted.</b> A 33M-parameter model trains in minutes, even on a CPU. It fixes retrieval, which is where most RAG answers go wrong, and it works with any LLM: swap Gemini for GPT or Claude and the gain stays."],
+ ["What does MultipleNegativesRankingLoss do?","For each question, its own passage is the positive and every other passage in the batch is a negative. The loss is cross-entropy over the similarity scores, so the correct pair must win against all the others. <b>A bigger batch gives more negatives and usually a better model.</b>"],
+ ["What is a false negative and how did you avoid it?","When a batch contains the same passage twice, one question is told its own correct passage is wrong. I used the <code>NO_DUPLICATES</code> batch sampler so each passage appears at most once per batch."],
+ ["Training crashed with out-of-memory. What did you do?","I kept the batch size, because more in-batch negatives make a better model, and switched to <b>CachedMultipleNegativesRankingLoss</b> (GradCache). It embeds the batch in small chunks without gradients, computes the loss over the full batch, then back-propagates chunk by chunk. Same result, much less memory. I also capped passages at 256 tokens."],
+ ["How did you prevent data leakage?","I split by <b>unique passage</b>, not by row, so no test passage is seen in training, and I checked it with an <code>assert</code>. The test also searches the full corpus of all passages, like a real system would."],
+ ["Hit@k vs MRR vs NDCG: when do you use each?","<b>Hit@k</b> answers \"is the right passage in what I send to the LLM?\" (k = how many passages you send). <b>MRR</b> rewards putting it first, which matters when the LLM pays most attention to the top. <b>NDCG</b> handles several relevant passages with graded relevance."],
+ ["How do you stop the LLM from hallucinating?","Tell it to answer only from the sources, require [n] citations, give an exact \"Not found in the provided filings\" fallback, and keep the temperature low. You can also check that every cited number appears in a source."],
+ ["What if you don't have labelled question–passage pairs?","Generate synthetic questions: ask an LLM to write 2–3 questions for each chunk of your documents, then train on (question, chunk). This is how you'd do it on company documents such as invoices or contracts."],
+ ["How would you put this in production?","Store the vectors in a vector DB (Chroma, pgvector or Azure AI Search), serve the API with FastAPI in Docker, cache embeddings, log questions and retrieved passages, and re-check Hit@k on a fixed test set whenever the model or the data changes."],
+];
+$("#qa").innerHTML = QA.map(([q,a]) => `<details><summary>${q}</summary><div><p>${a}</p></div></details>`).join("");
+
+/* ---- charts ---- */
+let charts = [];
+function draw() {
+  charts.forEach(c => c.destroy()); charts = [];
+  const fg = css("--fg"), mu = css("--muted"), ln = css("--line"), ft = css("--ft"), bs = css("--base"), gd = css("--gold"), fa = css("--faint");
+  Chart.defaults.font.family = css("--body"); Chart.defaults.color = mu;
+  const grid = {color: ln, drawTicks: false}, base = {responsive: true, maintainAspectRatio: false, animation: {duration: 600},
+    plugins: {legend: {display: false}, tooltip: {backgroundColor: css("--surface"), titleColor: fg, bodyColor: fg, borderColor: ln, borderWidth: 1, padding: 10}}};
+  const bar = {borderRadius: {topLeft: 4, topRight: 4}, borderSkipped: "start", borderColor: css("--surface"), borderWidth: {left: 1, right: 1}};
+
+  const tk = Object.entries(R.top_tickers);
+  charts.push(new Chart($("#c-tick"), {type: "bar", data: {labels: tk.map(t => t[0]), datasets: [{data: tk.map(t => t[1]), backgroundColor: ft, ...bar, maxBarThickness: 22}]},
+    options: {...base, scales: {x: {grid: {display: false}}, y: {grid, border: {display: false}, title: {display: true, text: "rows"}}}}}));
+
+  const lc = R.loss_curve;
+  charts.push(new Chart($("#c-loss"), {type: "line", data: {labels: lc.map(p => p.step), datasets: [{data: lc.map(p => p.loss), borderColor: ft, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: .3, fill: true, backgroundColor: ft + "22"}]},
+    options: {...base, interaction: {mode: "index", intersect: false}, plugins: {...base.plugins, tooltip: {...base.plugins.tooltip, callbacks: {title: i => "step " + i[0].label, label: i => "loss " + i.raw}}},
+      scales: {x: {grid: {display: false}, title: {display: true, text: "training step"}, ticks: {maxTicksLimit: 8}}, y: {grid, border: {display: false}, beginAtZero: true, title: {display: true, text: "loss"}}}}}));
+
+  charts.push(new Chart($("#c-metrics"), {type: "bar", data: {labels: KEYS.map(k => LBL[k]), datasets: [
+      {label: "Base", data: KEYS.map(k => +(R.before[k]*100).toFixed(1)), backgroundColor: bs, ...bar, maxBarThickness: 34},
+      {label: "Fine-tuned", data: KEYS.map(k => +(R.after[k]*100).toFixed(1)), backgroundColor: ft, ...bar, maxBarThickness: 34}]},
+    options: {...base, plugins: {...base.plugins, tooltip: {...base.plugins.tooltip, callbacks: {label: i => `${i.dataset.label}: ${i.raw}%`}}},
+      scales: {x: {grid: {display: false}}, y: {grid, border: {display: false}, min: 0, max: 100, ticks: {callback: v => v + "%"}}}}}));
+
+  charts.push(new Chart($("#c-rank"), {type: "bar", data: {labels: BK.map(b => "rank " + b), datasets: [
+      {label: "Base", data: BK.map(b => R.rank_buckets.before[b] || 0), backgroundColor: bs, ...bar, maxBarThickness: 28},
+      {label: "Fine-tuned", data: BK.map(b => R.rank_buckets.after[b] || 0), backgroundColor: ft, ...bar, maxBarThickness: 28}]},
+    options: {...base, plugins: {...base.plugins, tooltip: {...base.plugins.tooltip, callbacks: {label: i => `${i.dataset.label}: ${i.raw} questions`}}},
+      scales: {x: {grid: {display: false}}, y: {grid, border: {display: false}, title: {display: true, text: "questions"}}}}}));
+
+  const H = R.score_hist, mids = H.bins.slice(0, -1).map((b, i) => ((b + H.bins[i+1]) / 2).toFixed(3));
+  const hc = new Chart($("#c-hist"), {type: "line", data: {labels: mids, datasets: [
+      {label: "Correct passage", data: H[histMode + "_gold"], borderColor: gd, backgroundColor: gd + "33", fill: true, borderWidth: 2, pointRadius: 0, tension: .35},
+      {label: "Best wrong passage", data: H[histMode + "_neg"], borderColor: fa, backgroundColor: fa + "33", fill: true, borderWidth: 2, pointRadius: 0, tension: .35}]},
+    options: {...base, interaction: {mode: "index", intersect: false}, plugins: {...base.plugins, tooltip: {...base.plugins.tooltip, callbacks: {title: i => "similarity ≈ " + i[0].label, label: i => `${i.dataset.label}: ${i.raw} questions`}}},
+      scales: {x: {grid: {display: false}, title: {display: true, text: "cosine similarity score"}, ticks: {maxTicksLimit: 6, callback: function(v){return (+this.getLabelForValue(v)).toFixed(1)}}}, y: {grid, border: {display: false}, title: {display: true, text: "questions"}}}}});
+  charts.push(hc);
+
+  const P = R.pca, tick = [...new Set(P.tickers)], counts = tick.map(t => [t, P.tickers.filter(x => x === t).length]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(t => t[0]);
+  const cols = [ft, bs, css("--s3")], n = P.n, pts = P[pcaMode];
+  const ds = [];
+  counts.forEach((t, ci) => {
+    const qi = [], pi = [];
+    P.tickers.forEach((x, i) => { if (x === t) { qi.push({x: pts[i][0], y: pts[i][1]}); pi.push({x: pts[n+i][0], y: pts[n+i][1]}); } });
+    const seg = []; qi.forEach((q, k) => seg.push(q, pi[k], {x: null, y: null}));
+    ds.push({label: "link", isLink: true, type: "line", data: seg, borderColor: cols[ci] + "88", borderWidth: 1.2, pointRadius: 0, spanGaps: false, showLine: true, order: 2});
+    ds.push({label: t + " questions", data: qi, backgroundColor: cols[ci], borderColor: css("--surface"), borderWidth: 1.5, pointRadius: 5, pointStyle: "circle"});
+    ds.push({label: t + " passages", data: pi, backgroundColor: cols[ci] + "99", borderColor: css("--surface"), borderWidth: 1.5, pointRadius: 5, pointStyle: "rect"});
+  });
+  $("#pca-leg").innerHTML = counts.map((t, i) => `<span><i style="background:${cols[i]}"></i>${t}</span>`).join("") + `<span>● question &nbsp;■ passage</span>`;
+  charts.push(new Chart($("#c-pca"), {type: "scatter", data: {datasets: ds},
+    options: {...base, plugins: {...base.plugins, tooltip: {...base.plugins.tooltip, filter: i => !i.dataset.isLink, callbacks: {label: i => i.dataset.label}}},
+      scales: {x: {grid, border: {display: false}, ticks: {display: false}, min: -0.03, max: 1.03}, y: {grid, border: {display: false}, ticks: {display: false}, min: -0.03, max: 1.03}}}}));
+}
+let histMode = "after", pcaMode = "before";
+document.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { histMode = b.dataset.h; document.querySelectorAll("[data-h]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); draw(); });
+document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { pcaMode = b.dataset.p; document.querySelectorAll("[data-p]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); draw(); });
+if (window.Chart) draw();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => window.Chart && draw());
+new MutationObserver(() => window.Chart && draw()).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+
+/* ---- rail highlight ---- */
+const links = [...document.querySelectorAll("nav.rail a")];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-30% 0px -60% 0px"});
+document.querySelectorAll("main section").forEach(s => io.observe(s));
+</script>

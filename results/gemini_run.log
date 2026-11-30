@@ -1,0 +1,19 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2598.26it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2059.08it/s]
+Q: What is the primary role of NVIDIA's partner network in system design? 
+  base: Not found in the provided filings. 
+  ft:   Based on the provided sources, NVIDIA's partner network plays a role in designing, testing, and qualifying system designs that incorporate NVIDIA plat
+Q: What impact will the change in accounting estimate regarding depreciation have on the fiscal year 2024 operating income? 
+  base: Not found in the provided filings. 
+  ft:   Based on the carrying amounts of a majority of server, storage, network, and assembly and test equipment, net in use as of the end of fiscal year 2023
+Q: What was the total amount of future interest payments associated with the Notes as of September 30, 2023? 
+  base: Not found in the provided filings. 
+  ft:   Future interest payments associated with the Notes total $41.1 billion [1].
+Q: What is the company's long-term sustainability objective regarding emissions? 
+  base: To fully achieve its emissions goals in the long-term, the company purchases and plans to continue purchasing carbon credits, aiming to procure them f 
+  ft:   Based on the provided sources, P&G's long-term objective regarding emissions includes net zero emissions for scopes 1 and 2, elements of scope 3, and 
+Q: What area did NVIDIA initially focus on? 
+  base: Not found in the provided filings. 
+  ft:   NVIDIA initially focused on PC graphics [5].
+saved

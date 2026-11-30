@@ -1,0 +1,2302 @@
+{
+ "base_model": "BAAI/bge-small-en-v1.5",
+ "dataset": "virattt/financial-qa-10K",
+ "epochs": 1,
+ "batch_size": 64,
+ "device": "cpu",
+ "raw_rows": 7000,
+ "clean_rows": 6933,
+ "unique_contexts": 6716,
+ "tickers": 69,
+ "top_tickers": {
+  "JNJ": 198,
+  "TSLA": 100,
+  "LULU": 100,
+  "PG": 100,
+  "ABNB": 100,
+  "MSFT": 100,
+  "BRK-A": 100,
+  "META": 100,
+  "AXP": 100,
+  "PTON": 100,
+  "SBUX": 100,
+  "NKE": 100
+ },
+ "example_rows": [
+  {
+   "question": "What led to the change in the estimated useful life of servers and network equipment for a company in January 2023?",
+   "answer": "In January 2023, a company completed an assessment of the useful lives of its servers and network equipment which resulted in a change to extending the estimated useful lives to six years.",
+   "context": "In January 2023, we completed an assessment of the useful lives of our servers and network equipment resulting in a change in the estimated-useful life of our servers and certain network equipment to six years.",
+   "ticker": "GOOGL",
+   "filing": "2023_10K"
+  },
+  {
+   "question": "What was the percentage contribution of the semiconductor solutions segment to the total net revenue in 2023?",
+   "answer": "79%",
+   "context": "In 2023, semiconductor solutions constituted 79% of the total net revenue.",
+   "ticker": "AVGO",
+   "filing": "2023_10K"
+  },
+  {
+   "question": "Where is the index to Financial Statements and Supplementary Data located, as per the document?",
+   "answer": "The index to Financial Statements and Supplementary Journal Data is presented.",
+   "context": "The index to Financial Statements and Supplementary Journal Data is presented in the document.",
+   "ticker": "CVX",
+   "filing": "2023_10K"
+  }
+ ],
+ "train_pairs": 6255,
+ "test_queries": 678,
+ "corpus_size": 6716,
+ "mini_batch": 16,
+ "embedding_dim": 384,
+ "max_seq_len": 256,
+ "before": {
+  "accuracy@1": 0.6209,
+  "accuracy@3": 0.7655,
+  "accuracy@5": 0.8171,
+  "accuracy@10": 0.8658,
+  "mrr@10": 0.7048,
+  "ndcg@10": 0.7439
+ },
+ "train_seconds": 2691.3,
+ "loss_curve": [
+  {
+   "step": 5,
+   "loss": 0.7391,
+   "epoch": 0.051
+  },
+  {
+   "step": 10,
+   "loss": 0.622,
+   "epoch": 0.102
+  },
+  {
+   "step": 15,
+   "loss": 0.3733,
+   "epoch": 0.153
+  },
+  {
+   "step": 20,
+   "loss": 0.2745,
+   "epoch": 0.204
+  },
+  {
+   "step": 25,
+   "loss": 0.2502,
+   "epoch": 0.255
+  },
+  {
+   "step": 30,
+   "loss": 0.2192,
+   "epoch": 0.306
+  },
+  {
+   "step": 35,
+   "loss": 0.1966,
+   "epoch": 0.357
+  },
+  {
+   "step": 40,
+   "loss": 0.1761,
+   "epoch": 0.408
+  },
+  {
+   "step": 45,
+   "loss": 0.1768,
+   "epoch": 0.459
+  },
+  {
+   "step": 50,
+   "loss": 0.1687,
+   "epoch": 0.51
+  },
+  {
+   "step": 55,
+   "loss": 0.1611,
+   "epoch": 0.561
+  },
+  {
+   "step": 60,
+   "loss": 0.1317,
+   "epoch": 0.612
+  },
+  {
+   "step": 65,
+   "loss": 0.1177,
+   "epoch": 0.663
+  },
+  {
+   "step": 70,
+   "loss": 0.1751,
+   "epoch": 0.714
+  },
+  {
+   "step": 75,
+   "loss": 0.137,
+   "epoch": 0.765
+  },
+  {
+   "step": 80,
+   "loss": 0.1623,
+   "epoch": 0.816
+  },
+  {
+   "step": 85,
+   "loss": 0.1837,
+   "epoch": 0.867
+  },
+  {
+   "step": 90,
+   "loss": 0.1821,
+   "epoch": 0.918
+  },
+  {
+   "step": 95,
+   "loss": 0.1825,
+   "epoch": 0.969
+  }
+ ],
+ "total_steps": 98,
+ "after": {
+  "accuracy@1": 0.7168,
+  "accuracy@3": 0.8481,
+  "accuracy@5": 0.8894,
+  "accuracy@10": 0.9233,
+  "mrr@10": 0.7918,
+  "ndcg@10": 0.824
+ },
+ "rank_buckets": {
+  "before": {
+   "1": 421,
+   "2-3": 98,
+   "11-100": 70,
+   "4-10": 68,
+   "100+": 21
+  },
+  "after": {
+   "1": 486,
+   "2-3": 89,
+   "4-10": 51,
+   "11-100": 38,
+   "100+": 14
+  }
+ },
+ "rank_moves": {
+  "improved": 199,
+  "same": 414,
+  "worse": 65
+ },
+ "median_rank": {
+  "before": 1.0,
+  "after": 1.0
+ },
+ "margin": {
+  "before_gold_mean": 0.8138,
+  "before_neg_mean": 0.793,
+  "after_gold_mean": 0.7751,
+  "after_neg_mean": 0.6932
+ },
+ "score_hist": {
+  "bins": [
+   0.0,
+   0.025,
+   0.05,
+   0.075,
+   0.1,
+   0.125,
+   0.15,
+   0.175,
+   0.2,
+   0.225,
+   0.25,
+   0.275,
+   0.3,
+   0.325,
+   0.35,
+   0.375,
+   0.4,
+   0.425,
+   0.45,
+   0.475,
+   0.5,
+   0.525,
+   0.55,
+   0.575,
+   0.6,
+   0.625,
+   0.65,
+   0.675,
+   0.7,
+   0.725,
+   0.75,
+   0.775,
+   0.8,
+   0.825,
+   0.85,
+   0.875,
+   0.9,
+   0.925,
+   0.95,
+   0.975,
+   1.0
+  ],
+  "before_gold": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   2,
+   0,
+   3,
+   3,
+   3,
+   10,
+   9,
+   16,
+   24,
+   46,
+   64,
+   66,
+   76,
+   115,
+   106,
+   87,
+   33,
+   14,
+   0,
+   0
+  ],
+  "before_neg": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   4,
+   14,
+   28,
+   42,
+   74,
+   81,
+   127,
+   101,
+   80,
+   62,
+   36,
+   22,
+   3,
+   1,
+   0
+  ],
+  "after_gold": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   3,
+   2,
+   1,
+   3,
+   4,
+   2,
+   2,
+   5,
+   5,
+   3,
+   5,
+   10,
+   14,
+   17,
+   30,
+   25,
+   38,
+   41,
+   34,
+   49,
+   42,
+   58,
+   64,
+   53,
+   45,
+   57,
+   41,
+   21,
+   2
+  ],
+  "after_neg": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   2,
+   6,
+   13,
+   22,
+   26,
+   33,
+   60,
+   47,
+   52,
+   56,
+   47,
+   48,
+   50,
+   44,
+   35,
+   27,
+   25,
+   34,
+   19,
+   21,
+   7,
+   2,
+   0
+  ]
+ },
+ "examples": [
+  {
+   "question": "What is the primary role of NVIDIA's partner network in system design?",
+   "answer": "NVIDIA's partner network is primarily involved in designing, testing, and qualifying system designs that incorporate NVIDIA's platforms.",
+   "ticker": "NVDA",
+   "rank_before": 8,
+   "rank_after": 1,
+   "base_top3": [
+    {
+     "text": "Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, AV, robotics, metaverse and 3D internet applications.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.786,
+     "gold": false
+    },
+    {
+     "text": "Our technologies are instrumental in driving gaming forward, as developers leverage our libraries and algorithms to deliver an optimized gaming experience on our GeForce platform. Our computer graphics platforms leverage not only our industry-leading GeForce and NVIDIA RTX GPUs, but also optimized software stacks. For example, GeForce Experience enhances each gamer\u2019s experience by optimizing their PC\u2019s settings, as well as enabling the recording and sharing of gameplay. Our Studio drivers enhance and accelerate a number of popular creative applications. Omniverse is real-time 3D design collaboration and virtual world simulation software that empowers artists, designers and creators to connect and collaborate in leading design applications.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.775,
+     "gold": false
+    },
+    {
+     "text": "Data Center The NVIDIA computing platform is focused on accelerating the most compute-intensive workloads, such as AI, data analytics, graphics and scientific computing, across hyperscale, cloud, enterprise, public sector, and edge data centers. The platform consists of our energy efficient GPUs, data processing units, or DPUs, interconnects and systems, our CUDA programming model, and a growing body of software libraries, software development kits, or SDKs, application frameworks and services, which are either available as part of the platform or packaged and sold separately.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.775,
+     "gold": false
+    }
+   ],
+   "ft_top3": [
+    {
+     "text": "partner network in designing, testing, and qualifying system designs that incorporate our platforms.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.724,
+     "gold": true
+    },
+    {
+     "text": "NVIDIA has a platform strategy, bringing together hardware, systems, software, algorithms, libraries, and services to create unique value for the markets we serve.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.705,
+     "gold": false
+    },
+    {
+     "text": "Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, AV, robotics, metaverse and 3D internet applications.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.705,
+     "gold": false
+    }
+   ]
+  },
+  {
+   "question": "What impact will the change in accounting estimate regarding depreciation have on the fiscal year 2024 operating income?",
+   "answer": "The change in the accounting estimate is estimated to increase the fiscal year 2024 operating income by $133 million.",
+   "ticker": "NVDA",
+   "rank_before": 15,
+   "rank_after": 1,
+   "base_top3": [
+    {
+     "text": "Depreciation and amortization expenses increased in 2023 due to higher depreciation linked to ongoing capital expenditures for strategic initiatives like fiber and network upgrades. In 2024, depreciation expenses are expected to rise due to the anticipated shortening of estimated economic lives of wireless equipment that will be replaced earlier because of Open RAN deployment.",
+     "ticker": "T",
+     "filing": "2023_10K",
+     "score": 0.797,
+     "gold": false
+    },
+    {
+     "text": "Depreciation expense for property and equipment, net for the years ended December 31, 2023, 2022 and 2021 was $40.7 million, $27.7 million and $16.7 million, respectively.",
+     "ticker": "ENPH",
+     "filing": "2023_10K",
+     "score": 0.791,
+     "gold": false
+    },
+    {
+     "text": "Operating income for the fiscal year ended October 1, 2023, was $5,870.8 million, compared to $4,617.8 million for the fiscal year ended October 2, 2022.",
+     "ticker": "SBUX",
+     "filing": "2023_10K",
+     "score": 0.786,
+     "gold": false
+    }
+   ],
+   "ft_top3": [
+    {
+     "text": "Based on the carrying amounts of a majority of our server, storage, network, and assembly and test equipment, net in use as of the end of fiscal year 2023, it is estimated this change will increase our fiscal year 2024 operating income by $133 million as a result of the reduction in depreciation expense.",
+     "ticker": "NVDA",
+     "filing": "2023_10K",
+     "score": 0.648,
+     "gold": true
+    },
+    {
+     "text": "Depreciation expense was $502 million, $529 million, and $539 million for fiscal years 2023, 2022, and 2021, respectively.",
+     "ticker": "AVGO",
+     "filing": "2023_10K",
+     "score": 0.611,
+     "gold": false
+    },
+    {
+     "text": "Depreciation and amortization expenses increased in 2023 due to higher depreciation linked to ongoing capital expenditures for strategic initiatives like fiber and network upgrades. In 2024, depreciation expenses are expected to rise due to the anticipated shortening of estimated economic lives of wireless equipment that will be replaced earlier because of Open RAN deployment.",
+     "ticker": "T",
+     "filing": "2023_10K",
+     "score": 0.571,
+     "gold": false
+    }
+   ]
+  },
+  {
+   "question": "What was the total amount of future interest payments associated with the Notes as of September 30, 2023?",
+   "answer": "$41.1 billion",
+   "ticker": "AAPL",
+   "rank_before": 22,
+   "rank_after": 1,
+   "base_top3": [
+    {
+     "text": "As of June 30 | 2023 | | 2022  LONG-TERM DEBT | | |  3.10% USD note due August 2023 | $ | 1,000 | | $ | 1,000  1.13% EUR note due November 2023 | 1,359 | | 1,306  0.50% EUR note due October 2024 | 544 | | 523  0.63% EUR note due October 2024 | 870 | | 836  0.55% USD note due October 2025 | 1,000 | | 1,000  4.10% USD note due January 2026 | 650 | | \u2014  2.70% USD note due February 2026 | 600 | | 600  1.00% USD note due April 2026 | 1,000 | | 1,000  3.25% EUR note due August 2026 | 707 | | \u2014  2.45% USD note due November 2026 | 875 | | 875  1.90% USD note due February 2027 | 1,000 | | 1,000  2.80% USD note due March 2027 | 500 | | 500  4.88% EUR note due May 2027 | 1,087 | | 1,045  2.85% USD note due August 2027 | 750 | | 750  3.95% USD note due January 2028 | 600 | | \u2014  1.20% EUR note due October 2028 | 8...",
+     "ticker": "PG",
+     "filing": "2023_10K",
+     "score": 0.818,
+     "gold": false
+    },
+    {
+     "text": "As of December 31, 2023, the fair value of the Notes due 2028, Notes due 2026 and Notes due 2025 was $511.8 million, $568.8 million and $147.7 million, respectively.",
+     "ticker": "ENPH",
+     "filing": "2023_10K",
+     "score": 0.787,
+     "gold": false
+    },
+    {
+     "text": "The consolidated balance sheets of Visa Inc. as of September 30, 2023, list the total current assets at $33,532 million.",
+     "ticker": "V",
+     "filing": "2023_10K",
+     "score": 0.777,
+     "gold": false
+    }
+   ],
+   "ft_top3": [
+    {
+     "text": "Future interest payments associated with the Notes total $41.1 billion, with $2.9 billion payable within 12 months.",
+     "ticker": "AAPL",
+     "filing": "2023_10K",
+     "score": 0.847,
+     "gold": true
+    },
+    {
+     "text": "Future interest payments associated with these senior notes totaled $24.9 billion as of January 29, 2023.",
+     "ticker": "HD",
+     "filing": "2023_10K",
+     "score": 0.735,
+     "gold": false
+    },
+    {
+     "text": "Interest payments on the 7% Notes due 2029 are due semi-annually on February 15 and August 15.",
+     "ticker": "IRM",
+     "filing": "2023_10K",
+     "score": 0.703,
+     "gold": false
+    }
+   ]
+  },
+  {
+   "question": "What is the company's long-term sustainability objective regarding emissions?",
+   "answer": "The company has a long-term objective of achieving net zero emissions for scopes 1 and 2, as well as elements of scope 3.",
+   "ticker": "PG",
+   "rank_before": 11,
+   "rank_after": 1,
+   "base_top3": [
+    {
+     "text": "We also purchase, and plan to continue purchasing, carbon credits to fully achieve our emissions goals in the long-term. Our aim is to procure such credits from high integrity projects, with a focus on nature-based solutions where feasible.",
+     "ticker": "ABNB",
+     "filing": "2023_10K",
+     "score": 0.745,
+     "gold": false
+    },
+    {
+     "text": "Climate Change In 2021, we committed to a goal to operate as a net zero company for our global corporate operations by 2030, reducing greenhouse gas emissions associated with our corporate operations across Scope 1 (direct emissions from stationary combustion and refrigerants), Scope 2 (indirect emissions from purchased electricity, diesel generators and district heat), and the following Scope 3 categories defined by the Greenhouse Gas Protocol: purchased goods and services, capital goods, fuel- and energy-related activities (not included in Scope 1 or Scope 2), waste generated in operations, business travel, employee commuting, and upstream leased assets.",
+     "ticker": "ABNB",
+     "filing": "2023_10K",
+     "score": 0.736,
+     "gold": false
+    },
+    {
+     "text": "The company maintains an Investor Relations website where they make available various reports and amendments free of charge, and routinely post financial and other potentially material information. Details on corporate sustainability initiatives, including Environmental, Social, and Governance reports, are also available on the website.",
+     "ticker": "AXP",
+     "filing": "2023_10K",
+     "score": 0.724,
+     "gold": false
+    }
+   ],
+   "ft_top3": [
+    {
+     "text": "This includes a long-term objective of net zero emissions for scopes 1 and 2, elements of scope 3 and interim goals to help us pace our progress.",
+     "ticker": "PG",
+     "filing": "2023_10K",
+     "score": 0.699,
+     "gold": true
+    },
+    {
+     "text": "We currently have several goals to help address climate impact and reduce our environmental footprint: Cleaning Products Chemical Reduction: Eliminate certain added chemicals from residential household cleaning products sold in-store or online by the end of fiscal 2022; Science-Based Carbon Emissions Targets: Reduce Scope 1 and 2 carbon emissions by 2.1% per year, with the goal to achieve a 40% reduction by the end of fiscal 2030 and a 50% reduction by the end of fiscal 2035; Recyclable Packaging: Exclude expanded polystyrene foam (EPS) and polyvinyl chloride (PVC) film from the packaging of private-brand products we sell, replacing them with easier-to-recycle materials by the end of fiscal 2023; Renewable/Alternative Energy Sources: Produce or procure, on an annual basis, 335 megawatts of renewable or alternative energy by the end of fiscal 2025; 100% Renewable Electricity: Produce or procure renewable electricity equivalent to the needs for all Home Depot facilities worldwide by the end of fiscal 2030.",
+     "ticker": "HD",
+     "filing": "2023_10K",
+     "score": 0.625,
+     "gold": false
+    },
+    {
+     "text": "To meet our goals, we are implementing a broad range of initiatives designed to help decarbonize our business and make our corporate operations more sustainable.",
+     "ticker": "ABNB",
+     "filing": "2023_10K",
+     "score": 0.605,
+     "gold": false
+    }
+   ]
+  },
+  {
+   "question": "How much did the company's Adjusted EBITDA grow in 2023?",
+   "answer": "The company's Adjusted EBITDA grew by 26% in 2023.",
+   "ticker": "ABNB",
+   "rank_before": 13,
+   "rank_after": 1,
+   "base_top3": [
+    {
+     "text": "During the year ended December 31, 2023, Adjusted EBITDA in the U.S. markets was $370.2 million, and in the International markets it was $55.6 million, summing up to a total of $425.8 million for both markets combined.",
+     "ticker": "AMC",
+     "filing": "2023_10K",
+     "score": 0.815,
+     "gold": false
+    },
+    {
+     "text": "Adjusted EBITDA for Comcast Corporation was $37,633 million in 2023, up from $34,708 million in 2021, showing an increase.",
+     "ticker": "CMCSA",
+     "filing": "2023_10K",
+     "score": 0.779,
+     "gold": false
+    },
+    {
+     "text": "Ford Blue's full year 2022 EBIT was $6.8 billion, an increase of $3.6 billion from 2021. The EBIT improvement was driven by higher net pricing and higher wholesales, offset partially by inflationary increases on commodity, material, and freight costs, higher warranty costs, higher structural costs, and weaker currencies.",
+     "ticker": "F",
+     "filing": "2023_10K",
+     "score": 0.774,
+     "gold": false
+    }
+   ],
+   "ft_top3": [
+    {
+     "text": "Adjusted EBITDA1 increased 26% to $3.7 billion in 2023 demonstrating the continued strength of our business, a modest increase in ADR, and discipline in managing our cost structure.",
+     "ticker": "ABNB",
+     "filing": "2023_10K",
+     "score": 0.79,
+     "gold": true
+    },
+    {
+     "text": "In 2023, Adjusted EBITDA in the U.S. markets increased primarily due to higher attendance from new film releases, increases in food and beverage sales per patron, and average ticket prices, along with other revenue increases and a reduction in rent expenses, despite increased operating and general and administrative expenses.",
+     "ticker": "AMC",
+     "filing": "2023_10K",
+     "score": 0.755,
+     "gold": false
+    },
+    {
+     "text": "Adjusted EBITDA for Comcast Corporation was $37,633 million in 2023, up from $34,708 million in 2021, showing an increase.",
+     "ticker": "CMCSA",
+     "filing": "2023_10K",
+     "score": 0.681,
+     "gold": false
+    }
+   ]
+  },
+  {
+   "question": "What is the measurement basis for recognizing tax benefits in financial statements according to the described method?",
+   "answer": "The tax benefits recognized in financial statements are measured based on the largest benefit that has a greater than 50% likelihood of being realized upon ultimate settlement.",
+   "ticker": "SBUX",
+   "rank_before": 33,
+   "rank_after": 1,
+   "base_top3": [
+    {
+     "text": "The Company evaluates and accounts for uncertain tax positions using a two-step approach. Recognition, step one, occurs when the Company concludes that a tax position, based solely on its technical merits, is more-likely-than-not to be sustained upon examination. Measurement, step two, determines the largest amount of benefit that is greater than 50% likely to be realized upon ultimate settlement with a taxing authority that has full knowledge of all relevant information.",
+     "ticker": "ABNB",
+     "filing": "2023_10K",
+     "score": 0.809,
+     "gold": false
+    },
+    {
+     "text": "We recognize and measure benefits for uncertain tax positions using a two-step approach. The first step is to evaluate the tax position taken or expected to be taken in a tax return by determining if the weight of available evidence indicates that it is more likely than not that the tax position will be sustained upon audit, including resolution of any related appeals or litigation processes. For tax positions that are more likely than not of being sustained upon audit, the second step is to measure the tax benefit as the largest amount that is more than 50% likely of being realized upon settlement.",
+     "ticker": "INTU",
+     "filing": "2023_10K",
+     "score": 0.807,
+     "gold": false
+    },
+    {
+     "text": "On a quarterly basis, we evaluate the probability a tax position will be effectively sustained and the appropriateness of the amount recognized for uncertain tax positions based on factors including changes in facts or circumstances, changes in tax law, settled audit issues and new audit activity. Changes in our assessment may result in the recognition of a tax benefit or an additional charge to the tax provision in the period our assessment changes.",
+     "ticker": "NKE",
+     "filing": "2023_10K",
+     "score": 0.76,
+     "gold": false
+    }
+   ],
+   "ft_top3": [
+    {
+     "text": "The tax benefits recognized in the financial statements from such a position are measured based on the largest benefit that has a greater than 50% likelihood of being realized upon ultimate settlement.",
+     "ticker": "SBUX",
+     "filing": "2023_10K",
+     "score": 0.714,
+     "gold": true
+    },
+    {
+     "text": "We recognize and measure benefits for uncertain tax positions using a two-step approach. The first step is to evaluate the tax position taken or expected to be taken in a tax return by determining if the weight of available evidence indicates that it is more likely than not that the tax position will be sustained upon audit, including resolution of any related appeals or litigation processes. For tax positions that are more likely than not of being sustained upon audit, the second step is to measure the tax benefit as the largest amount that is more than 50% likely of being realized upon settlement.",
+     "ticker": "INTU",
+     "filing": "2023_10K",
+     "score": 0.687,
+     "gold": false
+    },
+    {
+     "text": "The Company evaluates and accounts for uncertain tax positions using a two-step approach. Recognition, step one, occurs when the Company concludes that a tax position, based solely on its technical merits, is more-likely-than-not to be sustained upon examination. Measurement, step two, determines the largest amount of benefit that is greater than 50% likely to be realized upon ultimate settlement with a taxing authority that has full knowledge of all relevant information.",
+     "ticker": "ABNB",
+     "filing": "2023_10K",
+     "score": 0.66,
+     "gold": false
+    }
+   ]
+  }
+ ],
+ "regressions": [
+  {
+   "question": "How much did the Company repurchase of its common stock during 2023?",
+   "rank_before": 2,
+   "rank_after": 16
+  },
+  {
+   "question": "What was the total provision for income taxes in 2021?",
+   "rank_before": 1,
+   "rank_after": 4
+  }
+ ],
+ "pca": {
+  "tickers": [
+   "META",
+   "META",
+   "META",
+   "META",
+   "META",
+   "META",
+   "META",
+   "META",
+   "META",
+   "META",
+   "META",
+   "META",
+   "META",
+   "META",
+   "META",
+   "META",
+   "META",
+   "META",
+   "CRM",
+   "CRM",
+   "CRM",
+   "CRM",
+   "CRM",
+   "CRM",
+   "CRM",
+   "CRM",
+   "CRM",
+   "CRM",
+   "CRM",
+   "CRM",
+   "CRM",
+   "CRM",
+   "CRM",
+   "CRM",
+   "UNH",
+   "UNH",
+   "UNH",
+   "UNH",
+   "UNH",
+   "UNH",
+   "UNH",
+   "UNH",
+   "UNH",
+   "UNH",
+   "UNH",
+   "UNH",
+   "UNH",
+   "UNH",
+   "UNH",
+   "UNH",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "DAL",
+   "DAL",
+   "DAL",
+   "DAL",
+   "DAL",
+   "DAL",
+   "DAL",
+   "DAL",
+   "DAL",
+   "DAL",
+   "DAL",
+   "DAL",
+   "DAL",
+   "DAL",
+   "DAL",
+   "DAL",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ",
+   "JNJ"
+  ],
+  "n": 88,
+  "before": [
+   [
+    0.06069999933242798,
+    0.7059000134468079
+   ],
+   [
+    0.14010000228881836,
+    0.8801000118255615
+   ],
+   [
+    0.6182000041007996,
+    0.4745999872684479
+   ],
+   [
+    0.14350000023841858,
+    0.5514000058174133
+   ],
+   [
+    0.2004999965429306,
+    0.637499988079071
+   ],
+   [
+    0.36059999465942383,
+    0.6703000068664551
+   ],
+   [
+    0.2345999926328659,
+    0.7041000127792358
+   ],
+   [
+    0.7799000144004822,
+    0.6450999975204468
+   ],
+   [
+    0.37959998846054077,
+    0.7706000208854675
+   ],
+   [
+    0.2621999979019165,
+    0.9438999891281128
+   ],
+   [
+    0.6444000005722046,
+    0.7325999736785889
+   ],
+   [
+    0.6912000179290771,
+    0.7853000164031982
+   ],
+   [
+    0.7473000288009644,
+    0.7689999938011169
+   ],
+   [
+    0.6554999947547913,
+    0.7472000122070312
+   ],
+   [
+    0.6672000288963318,
+    0.8337000012397766
+   ],
+   [
+    0.27160000801086426,
+    0.8169000148773193
+   ],
+   [
+    0.08510000258684158,
+    0.7347999811172485
+   ],
+   [
+    0.6862000226974487,
+    0.7935000061988831
+   ],
+   [
+    0.05270000174641609,
+    0.49000000953674316
+   ],
+   [
+    0.32280001044273376,
+    0.6636000275611877
+   ],
+   [
+    0.25450000166893005,
+    0.6413000226020813
+   ],
+   [
+    0.18799999356269836,
+    1.0
+   ],
+   [
+    0.22089999914169312,
+    0.7620000243186951
+   ],
+   [
+    0.6606000065803528,
+    0.7052000164985657
+   ],
+   [
+    0.8069000244140625,
+    0.7398999929428101
+   ],
+   [
+    0.14149999618530273,
+    0.7660999894142151
+   ],
+   [
+    0.147599995136261,
+    0.6097999811172485
+   ],
+   [
+    0.2777000069618225,
+    0.7588000297546387
+   ],
+   [
+    0.7788000106811523,
+    0.7681999802589417
+   ],
+   [
+    0.15080000460147858,
+    0.8258000016212463
+   ],
+   [
+    0.6327000260353088,
+    0.7139000296592712
+   ],
+   [
+    0.6718000173568726,
+    0.6462000012397766
+   ],
+   [
+    0.7129999995231628,
+    0.8309999704360962
+   ],
+   [
+    0.38909998536109924,
+    0.7903000116348267
+   ],
+   [
+    0.8621000051498413,
+    0.7110000252723694
+   ],
+   [
+    0.7616000175476074,
+    0.4747999906539917
+   ],
+   [
+    1.0,
+    0.7770000100135803
+   ],
+   [
+    0.8409000039100647,
+    0.4056999981403351
+   ],
+   [
+    0.7778000235557556,
+    0.3596000075340271
+   ],
+   [
+    0.7264000177383423,
+    0.48489999771118164
+   ],
+   [
+    0.8195000290870667,
+    0.4691999852657318
+   ],
+   [
+    0.43220001459121704,
+    0.8313999772071838
+   ],
+   [
+    0.7257999777793884,
+    0.8794999718666077
+   ],
+   [
+    0.7135999798774719,
+    0.8528000116348267
+   ],
+   [
+    0.20080000162124634,
+    0.8435999751091003
+   ],
+   [
+    0.271699994802475,
+    0.8702999949455261
+   ],
+   [
+    0.7825000286102295,
+    0.7247999906539917
+   ],
+   [
+    0.8677999973297119,
+    0.6513000130653381
+   ],
+   [
+    0.6725999712944031,
+    0.6306999921798706
+   ],
+   [
+    0.7023000121116638,
+    0.7563999891281128
+   ],
+   [
+    0.4713999927043915,
+    0.4399000108242035
+   ],
+   [
+    0.3874000012874603,
+    0.8285999894142151
+   ],
+   [
+    0.42500001192092896,
+    0.6922000050544739
+   ],
+   [
+    0.1671999990940094,
+    0.5404000282287598
+   ],
+   [
+    0.6367999911308289,
+    0.48410001397132874
+   ],
+   [
+    0.16500000655651093,
+    0.7674000263214111
+   ],
+   [
+    0.2856999933719635,
+    0.7412999868392944
+   ],
+   [
+    0.3240000009536743,
+    0.6776000261306763
+   ],
+   [
+    0.46160000562667847,
+    0.6632000207901001
+   ],
+   [
+    0.41519999504089355,
+    0.8592000007629395
+   ],
+   [
+    0.7870000004768372,
+    0.5900999903678894
+   ],
+   [
+    0.6960999965667725,
+    0.8422999978065491
+   ],
+   [
+    0.5245000123977661,
+    0.8065999746322632
+   ],
+   [
+    0.6561999917030334,
+    0.10029999911785126
+   ],
+   [
+    0.5263000130653381,
+    0.22339999675750732
+   ],
+   [
+    0.20080000162124634,
+    0.053700000047683716
+   ],
+   [
+    0.19840000569820404,
+    0.1738000065088272
+   ],
+   [
+    0.2529999911785126,
+    0.2912999987602234
+   ],
+   [
+    0.666100025177002,
+    0.27219998836517334
+   ],
+   [
+    0.6765000224113464,
+    0.24120000004768372
+   ],
+   [
+    0.09120000153779984,
+    0.20180000364780426
+   ],
+   [
+    0.6657999753952026,
+    0.5565000176429749
+   ],
+   [
+    0.7178999781608582,
+    0.1736000031232834
+   ],
+   [
+    0.5480999946594238,
+    0.8863000273704529
+   ],
+   [
+    0.19460000097751617,
+    0.1251000016927719
+   ],
+   [
+    0.2443999946117401,
+    0.8816999793052673
+   ],
+   [
+    0.5978999733924866,
+    0.23989999294281006
+   ],
+   [
+    0.6477000117301941,
+    0.8536999821662903
+   ],
+   [
+    0.6004999876022339,
+    0.2298000007867813
+   ],
+   [
+    0.7864000201225281,
+    0.5674999952316284
+   ],
+   [
+    0.29490000009536743,
+    0.8033999800682068
+   ],
+   [
+    0.8547000288963318,
+    0.6812000274658203
+   ],
+   [
+    0.7289999723434448,
+    0.7271999716758728
+   ],
+   [
+    0.8827000260353088,
+    0.5699999928474426
+   ],
+   [
+    0.6965000033378601,
+    0.73580002784729
+   ],
+   [
+    0.6565999984741211,
+    0.9046000242233276
+   ],
+   [
+    0.49059998989105225,
+    0.6295999884605408
+   ],
+   [
+    0.7411999702453613,
+    0.5284000039100647
+   ],
+   [
+    0.01759999990463257,
+    0.6894999742507935
+   ],
+   [
+    0.12520000338554382,
+    0.7828999757766724
+   ],
+   [
+    0.4325999915599823,
+    0.5228000283241272
+   ],
+   [
+    0.08089999854564667,
+    0.4894999861717224
+   ],
+   [
+    0.28360000252723694,
+    0.5662999749183655
+   ],
+   [
+    0.6093999743461609,
+    0.736299991607666
+   ],
+   [
+    0.1932000070810318,
+    0.6261000037193298
+   ],
+   [
+    0.7458999752998352,
+    0.661300003528595
+   ],
+   [
+    0.2930000126361847,
+    0.7505999803543091
+   ],
+   [
+    0.21209999918937683,
+    0.9086999893188477
+   ],
+   [
+    0.5144000053405762,
+    0.7576000094413757
+   ],
+   [
+    0.6593999862670898,
+    0.7773000001907349
+   ],
+   [
+    0.7325000166893005,
+    0.7242000102996826
+   ],
+   [
+    0.5716000199317932,
+    0.8557999730110168
+   ],
+   [
+    0.6661999821662903,
+    0.8105000257492065
+   ],
+   [
+    0.24709999561309814,
+    0.8579999804496765
+   ],
+   [
+    0.11829999834299088,
+    0.7914999723434448
+   ],
+   [
+    0.5353000164031982,
+    0.7730000019073486
+   ],
+   [
+    0.09669999778270721,
+    0.46129998564720154
+   ],
+   [
+    0.3070000112056732,
+    0.5803999900817871
+   ],
+   [
+    0.2296999990940094,
+    0.7092999815940857
+   ],
+   [
+    0.1543000042438507,
+    0.8968999981880188
+   ],
+   [
+    0.32019999623298645,
+    0.6687999963760376
+   ],
+   [
+    0.7276999950408936,
+    0.583899974822998
+   ],
+   [
+    0.6365000009536743,
+    0.7113999724388123
+   ],
+   [
+    0.08349999785423279,
+    0.5914999842643738
+   ],
+   [
+    0.27410000562667847,
+    0.498199999332428
+   ],
+   [
+    0.3781999945640564,
+    0.7477999925613403
+   ],
+   [
+    0.6935999989509583,
+    0.7368999719619751
+   ],
+   [
+    0.0,
+    0.7196000218391418
+   ],
+   [
+    0.6014999747276306,
+    0.6664000153541565
+   ],
+   [
+    0.6312000155448914,
+    0.7702999711036682
+   ],
+   [
+    0.6588000059127808,
+    0.7742999792098999
+   ],
+   [
+    0.4081999957561493,
+    0.7493000030517578
+   ],
+   [
+    0.7799999713897705,
+    0.6503999829292297
+   ],
+   [
+    0.6952999830245972,
+    0.42559999227523804
+   ],
+   [
+    0.8867999911308289,
+    0.6955000162124634
+   ],
+   [
+    0.7317000031471252,
+    0.4156999886035919
+   ],
+   [
+    0.6507999897003174,
+    0.3528999984264374
+   ],
+   [
+    0.6417999863624573,
+    0.4169999957084656
+   ],
+   [
+    0.7254999876022339,
+    0.5051000118255615
+   ],
+   [
+    0.3418000042438507,
+    0.7750999927520752
+   ],
+   [
+    0.7038000226020813,
+    0.7990000247955322
+   ],
+   [
+    0.7167999744415283,
+    0.7735999822616577
+   ],
+   [
+    0.1307000070810318,
+    0.739799976348877
+   ],
+   [
+    0.2639000117778778,
+    0.8342999815940857
+   ],
+   [
+    0.8083000183105469,
+    0.6565999984741211
+   ],
+   [
+    0.7851999998092651,
+    0.5041999816894531
+   ],
+   [
+    0.6392999887466431,
+    0.49470001459121704
+   ],
+   [
+    0.7204999923706055,
+    0.7465000152587891
+   ],
+   [
+    0.3671000003814697,
+    0.3953999876976013
+   ],
+   [
+    0.2791999876499176,
+    0.7653999924659729
+   ],
+   [
+    0.3156999945640564,
+    0.592199981212616
+   ],
+   [
+    0.12070000171661377,
+    0.520799994468689
+   ],
+   [
+    0.5669000148773193,
+    0.4675000011920929
+   ],
+   [
+    0.20909999310970306,
+    0.7142000198364258
+   ],
+   [
+    0.2110999971628189,
+    0.7014999985694885
+   ],
+   [
+    0.22699999809265137,
+    0.5720999836921692
+   ],
+   [
+    0.5712000131607056,
+    0.7843999862670898
+   ],
+   [
+    0.46720001101493835,
+    0.8343999981880188
+   ],
+   [
+    0.7531999945640564,
+    0.541700005531311
+   ],
+   [
+    0.656499981880188,
+    0.8378000259399414
+   ],
+   [
+    0.5214999914169312,
+    0.886900007724762
+   ],
+   [
+    0.5877000093460083,
+    0.037300001829862595
+   ],
+   [
+    0.4708000123500824,
+    0.10949999839067459
+   ],
+   [
+    0.1965000033378601,
+    0.0
+   ],
+   [
+    0.19169999659061432,
+    0.013799999840557575
+   ],
+   [
+    0.2175000011920929,
+    0.5444999933242798
+   ],
+   [
+    0.6837999820709229,
+    0.11020000278949738
+   ],
+   [
+    0.6917999982833862,
+    0.52920001745224
+   ],
+   [
+    0.07500000298023224,
+    0.45829999446868896
+   ],
+   [
+    0.5370000004768372,
+    0.9039999842643738
+   ],
+   [
+    0.5896999835968018,
+    0.13359999656677246
+   ],
+   [
+    0.5576000213623047,
+    0.9017000198364258
+   ],
+   [
+    0.12960000336170197,
+    0.15760000050067902
+   ],
+   [
+    0.13729999959468842,
+    0.7700999975204468
+   ],
+   [
+    0.5730000138282776,
+    0.659600019454956
+   ],
+   [
+    0.590399980545044,
+    0.8756999969482422
+   ],
+   [
+    0.4336000084877014,
+    0.287200003862381
+   ],
+   [
+    0.6590999960899353,
+    0.4636000096797943
+   ],
+   [
+    0.27630001306533813,
+    0.7702000141143799
+   ],
+   [
+    0.7207000255584717,
+    0.7918000221252441
+   ],
+   [
+    0.7771000266075134,
+    0.8084999918937683
+   ],
+   [
+    0.792900025844574,
+    0.6140999794006348
+   ],
+   [
+    0.6966000199317932,
+    0.6725999712944031
+   ],
+   [
+    0.5726000070571899,
+    0.7828999757766724
+   ],
+   [
+    0.424699991941452,
+    0.6353999972343445
+   ],
+   [
+    0.7347999811172485,
+    0.51910001039505
+   ]
+  ],
+  "after": [
+   [
+    0.8544999957084656,
+    0.09629999846220016
+   ],
+   [
+    0.772599995136261,
+    0.12380000203847885
+   ],
+   [
+    0.5072000026702881,
+    0.6324999928474426
+   ],
+   [
+    0.8072999715805054,
+    0.42250001430511475
+   ],
+   [
+    0.784600019454956,
+    0.19009999930858612
+   ],
+   [
+    0.6255000233650208,
+    0.3176000118255615
+   ],
+   [
+    0.7038999795913696,
+    0.2556999921798706
+   ],
+   [
+    0.31850001215934753,
+    0.5454999804496765
+   ],
+   [
+    0.5424000024795532,
+    0.48030000925064087
+   ],
+   [
+    0.7077000141143799,
+    0.01209999993443489
+   ],
+   [
+    0.4562000036239624,
+    0.4372999966144562
+   ],
+   [
+    0.27970001101493835,
+    0.11400000005960464
+   ],
+   [
+    0.24140000343322754,
+    0.3091000020503998
+   ],
+   [
+    0.4799000024795532,
+    0.3215999901294708
+   ],
+   [
+    0.40549999475479126,
+    0.3321000039577484
+   ],
+   [
+    0.6636999845504761,
+    0.17190000414848328
+   ],
+   [
+    0.8165000081062317,
+    0.19099999964237213
+   ],
+   [
+    0.3224000036716461,
+    0.35249999165534973
+   ],
+   [
+    0.8496999740600586,
+    0.4977000057697296
+   ],
+   [
+    0.6309999823570251,
+    0.44279998540878296
+   ],
+   [
+    0.7565000057220459,
+    0.3122999966144562
+   ],
+   [
+    0.7046999931335449,
+    0.04569999873638153
+   ],
+   [
+    0.7386999726295471,
+    0.2371000051498413
+   ],
+   [
+    0.5088000297546387,
+    0.4650000035762787
+   ],
+   [
+    0.24529999494552612,
+    0.367000013589859
+   ],
+   [
+    0.8804000020027161,
+    0.15379999577999115
+   ],
+   [
+    0.8942999839782715,
+    0.38510000705718994
+   ],
+   [
+    0.7325000166893005,
+    0.34040001034736633
+   ],
+   [
+    0.3711000084877014,
+    0.4352000057697296
+   ],
+   [
+    0.7768999934196472,
+    0.2070000022649765
+   ],
+   [
+    0.5414000153541565,
+    0.37040001153945923
+   ],
+   [
+    0.47519999742507935,
+    0.47909998893737793
+   ],
+   [
+    0.2628999948501587,
+    0.26080000400543213
+   ],
+   [
+    0.6096000075340271,
+    0.16910000145435333
+   ],
+   [
+    0.31790000200271606,
+    0.44769999384880066
+   ],
+   [
+    0.49160000681877136,
+    0.7425000071525574
+   ],
+   [
+    0.0,
+    0.3052999973297119
+   ],
+   [
+    0.38519999384880066,
+    0.9047999978065491
+   ],
+   [
+    0.4440000057220459,
+    0.82669997215271
+   ],
+   [
+    0.4456999897956848,
+    0.6582000255584717
+   ],
+   [
+    0.31029999256134033,
+    0.7199000120162964
+   ],
+   [
+    0.4471000134944916,
+    0.32030001282691956
+   ],
+   [
+    0.2648000121116638,
+    0.32519999146461487
+   ],
+   [
+    0.2935999929904938,
+    0.3240000009536743
+   ],
+   [
+    0.685699999332428,
+    0.11829999834299088
+   ],
+   [
+    0.5856999754905701,
+    0.05000000074505806
+   ],
+   [
+    0.3037000000476837,
+    0.33500000834465027
+   ],
+   [
+    0.2890999913215637,
+    0.663100004196167
+   ],
+   [
+    0.5180000066757202,
+    0.3472999930381775
+   ],
+   [
+    0.29319998621940613,
+    0.3206999897956848
+   ],
+   [
+    0.5726000070571899,
+    0.6450999975204468
+   ],
+   [
+    0.5590999722480774,
+    0.30239999294281006
+   ],
+   [
+    0.5412999987602234,
+    0.3977000117301941
+   ],
+   [
+    0.8309999704360962,
+    0.4205000102519989
+   ],
+   [
+    0.5304999947547913,
+    0.5813000202178955
+   ],
+   [
+    0.7263000011444092,
+    0.24390000104904175
+   ],
+   [
+    0.6822999715805054,
+    0.26499998569488525
+   ],
+   [
+    0.598800003528595,
+    0.33230000734329224
+   ],
+   [
+    0.6452000141143799,
+    0.3149000108242035
+   ],
+   [
+    0.5116000175476074,
+    0.13169999420642853
+   ],
+   [
+    0.4016999900341034,
+    0.4327000081539154
+   ],
+   [
+    0.4016999900341034,
+    0.22139999270439148
+   ],
+   [
+    0.32760000228881836,
+    0.13950000703334808
+   ],
+   [
+    0.6039999723434448,
+    0.9995999932289124
+   ],
+   [
+    0.5633999705314636,
+    0.782800018787384
+   ],
+   [
+    0.8665000200271606,
+    0.8313000202178955
+   ],
+   [
+    0.9325000047683716,
+    0.6908000111579895
+   ],
+   [
+    0.7635999917984009,
+    0.503000020980835
+   ],
+   [
+    0.5127999782562256,
+    0.7508999705314636
+   ],
+   [
+    0.6115000247955322,
+    0.7531999945640564
+   ],
+   [
+    1.0,
+    0.6574000120162964
+   ],
+   [
+    0.4325999915599823,
+    0.439300000667572
+   ],
+   [
+    0.5745000243186951,
+    0.9369000196456909
+   ],
+   [
+    0.454800009727478,
+    0.06629999727010727
+   ],
+   [
+    0.9067000150680542,
+    0.7979999780654907
+   ],
+   [
+    0.6535000205039978,
+    0.12120000272989273
+   ],
+   [
+    0.5633000135421753,
+    0.8780999779701233
+   ],
+   [
+    0.42149999737739563,
+    0.22439999878406525
+   ],
+   [
+    0.6468999981880188,
+    0.6657000184059143
+   ],
+   [
+    0.36880001425743103,
+    0.5467000007629395
+   ],
+   [
+    0.5615000128746033,
+    0.2971999943256378
+   ],
+   [
+    0.20739999413490295,
+    0.30169999599456787
+   ],
+   [
+    0.36980000138282776,
+    0.33390000462532043
+   ],
+   [
+    0.29339998960494995,
+    0.6014999747276306
+   ],
+   [
+    0.4837000072002411,
+    0.25940001010894775
+   ],
+   [
+    0.1835000067949295,
+    0.06289999932050705
+   ],
+   [
+    0.4977000057697296,
+    0.4366999864578247
+   ],
+   [
+    0.3474999964237213,
+    0.5177000164985657
+   ],
+   [
+    0.8937000036239624,
+    0.1306000053882599
+   ],
+   [
+    0.8184000253677368,
+    0.1251000016927719
+   ],
+   [
+    0.5860000252723694,
+    0.5543000102043152
+   ],
+   [
+    0.8489999771118164,
+    0.46560001373291016
+   ],
+   [
+    0.7851999998092651,
+    0.22930000722408295
+   ],
+   [
+    0.4480000138282776,
+    0.3650999963283539
+   ],
+   [
+    0.8011999726295471,
+    0.2540999948978424
+   ],
+   [
+    0.3133000135421753,
+    0.4993000030517578
+   ],
+   [
+    0.6279000043869019,
+    0.43549999594688416
+   ],
+   [
+    0.7562999725341797,
+    0.005799999926239252
+   ],
+   [
+    0.47360000014305115,
+    0.4715000092983246
+   ],
+   [
+    0.31049999594688416,
+    0.20170000195503235
+   ],
+   [
+    0.2782000005245209,
+    0.2858000099658966
+   ],
+   [
+    0.4244999885559082,
+    0.2962000072002411
+   ],
+   [
+    0.3698999881744385,
+    0.36570000648498535
+   ],
+   [
+    0.7063999772071838,
+    0.14959999918937683
+   ],
+   [
+    0.8136000037193298,
+    0.1468999981880188
+   ],
+   [
+    0.2847000062465668,
+    0.45820000767707825
+   ],
+   [
+    0.8568999767303467,
+    0.5128999948501587
+   ],
+   [
+    0.5918999910354614,
+    0.4805000126361847
+   ],
+   [
+    0.6977999806404114,
+    0.25209999084472656
+   ],
+   [
+    0.7523000240325928,
+    0.14300000667572021
+   ],
+   [
+    0.70660001039505,
+    0.20759999752044678
+   ],
+   [
+    0.4544999897480011,
+    0.5123999714851379
+   ],
+   [
+    0.28940001130104065,
+    0.2718000113964081
+   ],
+   [
+    0.9007999897003174,
+    0.23669999837875366
+   ],
+   [
+    0.8094000220298767,
+    0.4643000066280365
+   ],
+   [
+    0.5789999961853027,
+    0.3249000012874603
+   ],
+   [
+    0.3982999920845032,
+    0.4036000072956085
+   ],
+   [
+    0.8658999800682068,
+    0.09239999949932098
+   ],
+   [
+    0.5058000087738037,
+    0.36550000309944153
+   ],
+   [
+    0.4293000102043152,
+    0.35249999165534973
+   ],
+   [
+    0.2671000063419342,
+    0.2639999985694885
+   ],
+   [
+    0.5752999782562256,
+    0.21160000562667847
+   ],
+   [
+    0.29350000619888306,
+    0.444599986076355
+   ],
+   [
+    0.45399999618530273,
+    0.7243000268936157
+   ],
+   [
+    0.028599999845027924,
+    0.3068000078201294
+   ],
+   [
+    0.3903000056743622,
+    0.9059000015258789
+   ],
+   [
+    0.43810001015663147,
+    0.8278999924659729
+   ],
+   [
+    0.43320000171661377,
+    0.6412000060081482
+   ],
+   [
+    0.3634999990463257,
+    0.7365999817848206
+   ],
+   [
+    0.49380001425743103,
+    0.2605000138282776
+   ],
+   [
+    0.25440001487731934,
+    0.4147999882698059
+   ],
+   [
+    0.259799987077713,
+    0.41609999537467957
+   ],
+   [
+    0.7170000076293945,
+    0.12370000034570694
+   ],
+   [
+    0.5669000148773193,
+    0.03009999915957451
+   ],
+   [
+    0.26809999346733093,
+    0.3409999907016754
+   ],
+   [
+    0.31520000100135803,
+    0.671500027179718
+   ],
+   [
+    0.521399974822998,
+    0.41200000047683716
+   ],
+   [
+    0.2476000040769577,
+    0.3151000142097473
+   ],
+   [
+    0.6200000047683716,
+    0.6815999746322632
+   ],
+   [
+    0.6647999882698059,
+    0.16220000386238098
+   ],
+   [
+    0.5861999988555908,
+    0.39980000257492065
+   ],
+   [
+    0.8327000141143799,
+    0.40700000524520874
+   ],
+   [
+    0.5594000220298767,
+    0.5892999768257141
+   ],
+   [
+    0.7457000017166138,
+    0.1899999976158142
+   ],
+   [
+    0.7297000288963318,
+    0.2287999987602234
+   ],
+   [
+    0.7095999717712402,
+    0.3465000092983246
+   ],
+   [
+    0.3402000069618225,
+    0.21930000185966492
+   ],
+   [
+    0.48330000042915344,
+    0.0940999984741211
+   ],
+   [
+    0.3928000032901764,
+    0.4648999869823456
+   ],
+   [
+    0.35499998927116394,
+    0.21289999783039093
+   ],
+   [
+    0.3084000051021576,
+    0.0
+   ],
+   [
+    0.6485000252723694,
+    1.0
+   ],
+   [
+    0.6251000165939331,
+    0.8181999921798706
+   ],
+   [
+    0.9118000268936157,
+    0.8707000017166138
+   ],
+   [
+    0.9652000069618225,
+    0.7947999835014343
+   ],
+   [
+    0.7276999950408936,
+    0.3091999888420105
+   ],
+   [
+    0.5149000287055969,
+    0.9049000144004822
+   ],
+   [
+    0.44279998540878296,
+    0.5156999826431274
+   ],
+   [
+    0.9555000066757202,
+    0.40230000019073486
+   ],
+   [
+    0.30570000410079956,
+    0.2249000072479248
+   ],
+   [
+    0.5942999720573425,
+    0.9139999747276306
+   ],
+   [
+    0.423799991607666,
+    0.1289999932050705
+   ],
+   [
+    0.9564999938011169,
+    0.765999972820282
+   ],
+   [
+    0.6938999891281128,
+    0.14329999685287476
+   ],
+   [
+    0.46209999918937683,
+    0.5831000208854675
+   ],
+   [
+    0.4812000095844269,
+    0.20190000534057617
+   ],
+   [
+    0.73580002784729,
+    0.6000000238418579
+   ],
+   [
+    0.40299999713897705,
+    0.5467000007629395
+   ],
+   [
+    0.6132000088691711,
+    0.2865000069141388
+   ],
+   [
+    0.25209999084472656,
+    0.2624000012874603
+   ],
+   [
+    0.2071000039577484,
+    0.33230000734329224
+   ],
+   [
+    0.27320000529289246,
+    0.5974000096321106
+   ],
+   [
+    0.49239999055862427,
+    0.2549999952316284
+   ],
+   [
+    0.3098999857902527,
+    0.18060000240802765
+   ],
+   [
+    0.5310999751091003,
+    0.3783999979496002
+   ],
+   [
+    0.335999995470047,
+    0.5020999908447266
+   ]
+  ]
+ },
+ "demo_query": "What area did NVIDIA initially focus on?",
+ "demo_search": {
+  "base": [
+   {
+    "text": "Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, AV, robotics, metaverse and 3D internet applications.",
+    "ticker": "NVDA",
+    "score": 0.768
+   },
+   {
+    "text": "Headquartered in Santa Clara, California, NVIDIA was incorporated in California in April 1993 and reincorporated in Delaware in April 1998.",
+    "ticker": "NVDA",
+    "score": 0.758
+   },
+   {
+    "text": "Data Center The NVIDIA computing platform is focused on accelerating the most compute-intensive workloads, such as AI, data analytics, graphics and scientific computing, across hyperscale, cloud, enterprise, public sector, and edge data centers. The platform consists of our energy efficient GPUs, data processing units, or DPUs, interconnects and systems, our CUDA programming model, and a growing body of software libraries, software development kits, or SDKs, application frameworks and services, which are either available as part of the platform or packaged and sold separately.",
+    "ticker": "NVDA",
+    "score": 0.742
+   }
+  ],
+  "ft": [
+   {
+    "text": "Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, AV, robotics, metaverse and 3D internet applications.",
+    "ticker": "NVDA",
+    "score": 0.697
+   },
+   {
+    "text": "Our invention of the GPU in 1999 defined modern computer graphics and established NVIDIA as the leader in computer graphics.",
+    "ticker": "NVDA",
+    "score": 0.657
+   },
+   {
+    "text": "Headquartered in Santa Clara, California, NVIDIA was incorporated in California in April 1993 and reincorporated in Delaware in April 1998.",
+    "ticker": "NVDA",
+    "score": 0.653
+   }
+  ]
+ },
+ "demo_vector_head": [
+  0.03400000184774399,
+  0.07400000095367432,
+  0.03400000184774399,
+  -0.007000000216066837,
+  0.02800000086426735,
+  0.02500000037252903,
+  -0.05000000074505806,
+  0.04800000041723251,
+  0.06199999898672104,
+  -0.004000000189989805,
+  -0.04100000113248825,
+  -0.008999999612569809
+ ],
+ "total_seconds": 3370.3
+}

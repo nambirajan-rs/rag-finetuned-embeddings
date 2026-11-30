@@ -1,0 +1,286 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "items": [
+  {
+   "question": "What is the primary role of NVIDIA's partner network in system design?",
+   "true_answer": "NVIDIA's partner network is primarily involved in designing, testing, and qualifying system designs that incorporate NVIDIA's platforms.",
+   "base": {
+    "answer": "Not found in the provided filings.",
+    "sources": [
+     {
+      "rank": 1,
+      "ticker": "NVDA",
+      "filing": "2023_10K",
+      "score": 0.786,
+      "text": "Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, AV, robotics, metaverse and 3D internet applications."
+     },
+     {
+      "rank": 2,
+      "ticker": "NVDA",
+      "filing": "2023_10K",
+      "score": 0.775,
+      "text": "Our technologies are instrumental in driving gaming forward, as developers leverage our libraries and algorithms to deliver an optimized gaming experience on our GeForce platform. Our computer graphics platforms leverage not only our industry-leading GeForce and NVIDIA RTX GPUs, but also optimized software stacks. For example, GeForce Experience enhances each gamer\u2019s experience by optimizing their PC\u2019s settings, as well as enabling the recording and sharing of gameplay. Our Studio drivers enhance and accelerate a number of popular creative applications. Omniverse is real-time 3D design collaboration and virtual world simulation software that empowers artists, designers and creators to connect and collaborate in leading design applications."
+     },
+     {
+      "rank": 3,
+      "ticker": "NVDA",
+      "filing": "2023_10K",
+      "score": 0.775,
+      "text": "Data Center The NVIDIA computing platform is focused on accelerating the most compute-intensive workloads, such as AI, data analytics, graphics and scientific computing, across hyperscale, cloud, enterprise, public sector, and edge data centers. The platform consists of our energy efficient GPUs, data processing units, or DPUs, interconnects and systems, our CUDA programming model, and a growing body of software libraries, software development kits, or SDKs, application frameworks and services, which are either available as part of the platform or packaged and sold separately."
+     }
+    ]
+   },
+   "fine_tuned": {
+    "answer": "Based on the provided sources, NVIDIA's partner network plays a role in designing, testing, and qualifying system designs that incorporate NVIDIA platforms [1].",
+    "sources": [
+     {
+      "rank": 1,
+      "ticker": "NVDA",
+      "filing": "2023_10K",
+      "score": 0.724,
+      "text": "partner network in designing, testing, and qualifying system designs that incorporate our platforms."
+     },
+     {
+      "rank": 2,
+      "ticker": "NVDA",
+      "filing": "2023_10K",
+      "score": 0.705,
+      "text": "NVIDIA has a platform strategy, bringing together hardware, systems, software, algorithms, libraries, and services to create unique value for the markets we serve."
+     },
+     {
+      "rank": 3,
+      "ticker": "NVDA",
+      "filing": "2023_10K",
+      "score": 0.705,
+      "text": "Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, AV, robotics, metaverse and 3D internet applications."
+     }
+    ]
+   }
+  },
+  {
+   "question": "What impact will the change in accounting estimate regarding depreciation have on the fiscal year 2024 operating income?",
+   "true_answer": "The change in the accounting estimate is estimated to increase the fiscal year 2024 operating income by $133 million.",
+   "base": {
+    "answer": "Not found in the provided filings.",
+    "sources": [
+     {
+      "rank": 1,
+      "ticker": "T",
+      "filing": "2023_10K",
+      "score": 0.797,
+      "text": "Depreciation and amortization expenses increased in 2023 due to higher depreciation linked to ongoing capital expenditures for strategic initiatives like fiber and network upgrades. In 2024, depreciation expenses are expected to rise due to the anticipated shortening of estimated economic lives of wireless equipment that will be replaced earlier because of Open RAN deployment."
+     },
+     {
+      "rank": 2,
+      "ticker": "ENPH",
+      "filing": "2023_10K",
+      "score": 0.791,
+      "text": "Depreciation expense for property and equipment, net for the years ended December 31, 2023, 2022 and 2021 was $40.7 million, $27.7 million and $16.7 million, respectively."
+     },
+     {
+      "rank": 3,
+      "ticker": "SBUX",
+      "filing": "2023_10K",
+      "score": 0.786,
+      "text": "Operating income for the fiscal year ended October 1, 2023, was $5,870.8 million, compared to $4,617.8 million for the fiscal year ended October 2, 2022."
+     }
+    ]
+   },
+   "fine_tuned": {
+    "answer": "Based on the carrying amounts of a majority of server, storage, network, and assembly and test equipment, net in use as of the end of fiscal year 2023, the change is estimated to increase fiscal year 2024 operating income by $133 million as a result of the reduction in depreciation expense [1].",
+    "sources": [
+     {
+      "rank": 1,
+      "ticker": "NVDA",
+      "filing": "2023_10K",
+      "score": 0.648,
+      "text": "Based on the carrying amounts of a majority of our server, storage, network, and assembly and test equipment, net in use as of the end of fiscal year 2023, it is estimated this change will increase our fiscal year 2024 operating income by $133 million as a result of the reduction in depreciation expense."
+     },
+     {
+      "rank": 2,
+      "ticker": "AVGO",
+      "filing": "2023_10K",
+      "score": 0.611,
+      "text": "Depreciation expense was $502 million, $529 million, and $539 million for fiscal years 2023, 2022, and 2021, respectively."
+     },
+     {
+      "rank": 3,
+      "ticker": "T",
+      "filing": "2023_10K",
+      "score": 0.571,
+      "text": "Depreciation and amortization expenses increased in 2023 due to higher depreciation linked to ongoing capital expenditures for strategic initiatives like fiber and network upgrades. In 2024, depreciation expenses are expected to rise due to the anticipated shortening of estimated economic lives of wireless equipment that will be replaced earlier because of Open RAN deployment."
+     }
+    ]
+   }
+  },
+  {
+   "question": "What was the total amount of future interest payments associated with the Notes as of September 30, 2023?",
+   "true_answer": "$41.1 billion",
+   "base": {
+    "answer": "Not found in the provided filings.",
+    "sources": [
+     {
+      "rank": 1,
+      "ticker": "PG",
+      "filing": "2023_10K",
+      "score": 0.818,
+      "text": "As of June 30 | 2023 | | 2022  LONG-TERM DEBT | | |  3.10% USD note due August 2023 | $ | 1,000 | | $ | 1,000  1.13% EUR note due November 2023 | 1,359 | | 1,306  0.50% EUR note due October 2024 | 544 | | 523  0.63% EUR note due October 2024 | 870 | | 836  0.55% USD note due October 2025 | 1,000 | | 1,000  4.10% USD note due January 2026 | 650 | | \u2014  2.70% USD note due February 2026 | 600 | | 600  1.00% USD note due April 2026 | 1,000 | | 1,000  3.25% EUR note due August 2026 | 707 | | \u2014  2.45% USD note due November 2026 | 875 | | 875  1.90% USD note due February 2027 | 1,000 | | 1,000  2.80% USD note due March 2027 | 500 | | 500  4.88% EUR note due May 2027 | 1,087 | | 1,045  2.85% USD note due August 2027 | 750 | | 750  3.95% USD note due January 2028 | 600 | | \u2014  1.20% EUR note due October 2028 | 8..."
+     },
+     {
+      "rank": 2,
+      "ticker": "ENPH",
+      "filing": "2023_10K",
+      "score": 0.787,
+      "text": "As of December 31, 2023, the fair value of the Notes due 2028, Notes due 2026 and Notes due 2025 was $511.8 million, $568.8 million and $147.7 million, respectively."
+     },
+     {
+      "rank": 3,
+      "ticker": "V",
+      "filing": "2023_10K",
+      "score": 0.777,
+      "text": "The consolidated balance sheets of Visa Inc. as of September 30, 2023, list the total current assets at $33,532 million."
+     }
+    ]
+   },
+   "fine_tuned": {
+    "answer": "Future interest payments associated with the Notes total $41.1 billion [1].",
+    "sources": [
+     {
+      "rank": 1,
+      "ticker": "AAPL",
+      "filing": "2023_10K",
+      "score": 0.847,
+      "text": "Future interest payments associated with the Notes total $41.1 billion, with $2.9 billion payable within 12 months."
+     },
+     {
+      "rank": 2,
+      "ticker": "HD",
+      "filing": "2023_10K",
+      "score": 0.735,
+      "text": "Future interest payments associated with these senior notes totaled $24.9 billion as of January 29, 2023."
+     },
+     {
+      "rank": 3,
+      "ticker": "IRM",
+      "filing": "2023_10K",
+      "score": 0.703,
+      "text": "Interest payments on the 7% Notes due 2029 are due semi-annually on February 15 and August 15."
+     }
+    ]
+   }
+  },
+  {
+   "question": "What is the company's long-term sustainability objective regarding emissions?",
+   "true_answer": "The company has a long-term objective of achieving net zero emissions for scopes 1 and 2, as well as elements of scope 3.",
+   "base": {
+    "answer": "To fully achieve its emissions goals in the long-term, the company purchases and plans to continue purchasing carbon credits, aiming to procure them from high integrity projects with a focus on nature-based solutions where feasible [1]. Additionally, in 2021, the company committed to a goal to operate as a net zero company for its global corporate operations by 2030 by reducing greenhouse gas emissions across Scope 1, Scope 2, and specified Scope 3 categories [2].",
+    "sources": [
+     {
+      "rank": 1,
+      "ticker": "ABNB",
+      "filing": "2023_10K",
+      "score": 0.745,
+      "text": "We also purchase, and plan to continue purchasing, carbon credits to fully achieve our emissions goals in the long-term. Our aim is to procure such credits from high integrity projects, with a focus on nature-based solutions where feasible."
+     },
+     {
+      "rank": 2,
+      "ticker": "ABNB",
+      "filing": "2023_10K",
+      "score": 0.736,
+      "text": "Climate Change In 2021, we committed to a goal to operate as a net zero company for our global corporate operations by 2030, reducing greenhouse gas emissions associated with our corporate operations across Scope 1 (direct emissions from stationary combustion and refrigerants), Scope 2 (indirect emissions from purchased electricity, diesel generators and district heat), and the following Scope 3 categories defined by the Greenhouse Gas Protocol: purchased goods and services, capital goods, fuel- and energy-related activities (not included in Scope 1 or Scope 2), waste generated in operations, business travel, employee commuting, and upstream leased assets."
+     },
+     {
+      "rank": 3,
+      "ticker": "AXP",
+      "filing": "2023_10K",
+      "score": 0.724,
+      "text": "The company maintains an Investor Relations website where they make available various reports and amendments free of charge, and routinely post financial and other potentially material information. Details on corporate sustainability initiatives, including Environmental, Social, and Governance reports, are also available on the website."
+     }
+    ]
+   },
+   "fine_tuned": {
+    "answer": "Based on the provided sources, P&G's long-term objective regarding emissions includes net zero emissions for scopes 1 and 2, elements of scope 3, and interim goals to help pace progress [1]. Additionally, BAC mentions achieving its climate-related goals and targets, including its Net Zero goal and 2030 Financing Activity Emissions Targets [4].",
+    "sources": [
+     {
+      "rank": 1,
+      "ticker": "PG",
+      "filing": "2023_10K",
+      "score": 0.699,
+      "text": "This includes a long-term objective of net zero emissions for scopes 1 and 2, elements of scope 3 and interim goals to help us pace our progress."
+     },
+     {
+      "rank": 2,
+      "ticker": "HD",
+      "filing": "2023_10K",
+      "score": 0.625,
+      "text": "We currently have several goals to help address climate impact and reduce our environmental footprint: Cleaning Products Chemical Reduction: Eliminate certain added chemicals from residential household cleaning products sold in-store or online by the end of fiscal 2022; Science-Based Carbon Emissions Targets: Reduce Scope 1 and 2 carbon emissions by 2.1% per year, with the goal to achieve a 40% reduction by the end of fiscal 2030 and a 50% reduction by the end of fiscal 2035; Recyclable Packaging: Exclude expanded polystyrene foam (EPS) and polyvinyl chloride (PVC) film from the packaging of private-brand products we sell, replacing them with easier-to-recycle materials by the end of fiscal 2023; Renewable/Alternative Energy Sources: Produce or procure, on an annual basis, 335 megawatts of renewable or alternative energy by the end of fiscal 2025; 100% Renewable Electricity: Produce or procure renewable electricity equivalent to the needs for all Home Depot facilities worldwide by the end of fiscal 2030."
+     },
+     {
+      "rank": 3,
+      "ticker": "ABNB",
+      "filing": "2023_10K",
+      "score": 0.605,
+      "text": "To meet our goals, we are implementing a broad range of initiatives designed to help decarbonize our business and make our corporate operations more sustainable."
+     }
+    ]
+   }
+  },
+  {
+   "question": "What area did NVIDIA initially focus on?",
+   "true_answer": null,
+   "base": {
+    "answer": "Not found in the provided filings.",
+    "sources": [
+     {
+      "rank": 1,
+      "ticker": "NVDA",
+      "filing": "2023_10K",
+      "score": 0.768,
+      "text": "Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, AV, robotics, metaverse and 3D internet applications."
+     },
+     {
+      "rank": 2,
+      "ticker": "NVDA",
+      "filing": "2023_10K",
+      "score": 0.758,
+      "text": "Headquartered in Santa Clara, California, NVIDIA was incorporated in California in April 1993 and reincorporated in Delaware in April 1998."
+     },
+     {
+      "rank": 3,
+      "ticker": "NVDA",
+      "filing": "2023_10K",
+      "score": 0.742,
+      "text": "Data Center The NVIDIA computing platform is focused on accelerating the most compute-intensive workloads, such as AI, data analytics, graphics and scientific computing, across hyperscale, cloud, enterprise, public sector, and edge data centers. The platform consists of our energy efficient GPUs, data processing units, or DPUs, interconnects and systems, our CUDA programming model, and a growing body of software libraries, software development kits, or SDKs, application frameworks and services, which are either available as part of the platform or packaged and sold separately."
+     }
+    ]
+   },
+   "fine_tuned": {
+    "answer": "NVIDIA initially focused on PC graphics [5].",
+    "sources": [
+     {
+      "rank": 1,
+      "ticker": "NVDA",
+      "filing": "2023_10K",
+      "score": 0.697,
+      "text": "Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, AV, robotics, metaverse and 3D internet applications."
+     },
+     {
+      "rank": 2,
+      "ticker": "NVDA",
+      "filing": "2023_10K",
+      "score": 0.657,
+      "text": "Our invention of the GPU in 1999 defined modern computer graphics and established NVIDIA as the leader in computer graphics."
+     },
+     {
+      "rank": 3,
+      "ticker": "NVDA",
+      "filing": "2023_10K",
+      "score": 0.653,
+      "text": "Headquartered in Santa Clara, California, NVIDIA was incorporated in California in April 1993 and reincorporated in Delaware in April 1998."
+     }
+    ]
+   }
+  }
+ ],
+ "example_prompt": "Answer the question using ONLY the sources below. Cite sources inline like [1]. If the answer is not in the sources, reply exactly: Not found in the provided filings.\n\nSources:\n[1] (NVDA 2023_10K) Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, AV, robotics, metaverse and 3D internet applications.\n\n[2] (NVDA 2023_10K) Our invention of the GPU in 1999 defined modern computer graphics and established NVIDIA as the leader in computer graphics.\n\n[3] (NVDA 2023_10K) Headquartered in Santa Clara, California, NVIDIA was incorporated in California in April 1993 and reincorporated in Delaware in April 1998.\n\n[4] (NVDA 2023_10K) Data Center The NVIDIA computing platform is focused on accelerating the most compute-intensive workloads, such as AI, data analytics, graphics and scientific computing, across hyperscale, cloud, enterprise, public sector, and edge data centers. The platform consists of our energy efficient GPUs, data processing units, or DPUs, interconnects and systems, our CUDA programming model, and a growing body of software libraries, software development kits, or SDKs, application frameworks and services, which are either available as part of the platform or packaged and sold separately.\n\n[5] (NVDA 2023_10K) Since our original focus on PC graphics, we have expanded to several other large and important computationally intensive fields.\n\nQuestion: What area did NVIDIA initially focus on?\nAnswer:"
+}
